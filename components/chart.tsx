@@ -9,7 +9,7 @@ function rowsOf(chart: ChartData): { label: string; bars: Bar[] }[] {
       bars: values.map((value, i) => ({
         from: 0,
         to: value,
-        label: `${value}%`,
+        label: value.toFixed(chart.decimals) + chart.unit,
         color: i === 0 ? "bg-accent-soft" : "bg-accent",
       })),
     }));

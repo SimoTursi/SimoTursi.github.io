@@ -42,6 +42,7 @@ Append an object to the list in `content/projects.ts`. The carousel, the counter
 
 - `order: 1` puts a project first. Projects without `order` follow, as they appear in the file.
 - `featured: true` shows it in the featured section. Use it on one project only: the first one wins.
+- `findings` (questions and answers), `table` (a results table) and `limits` add detail to the case study. Copy the format from the thesis project.
 - `badge`, `scope` and `contributions` add detail to the featured section.
 
 ### Add a chart
@@ -63,7 +64,7 @@ charts: [
 ],
 ```
 
-Use `from` and `to` instead of `value` to draw a range. For two bars per row, copy the `kind: "paired"` example in the churn project.
+Use `from` and `to` instead of `value` to draw a range. For two bars per row, copy the `kind: "paired"` example in the churn project. Values are shown in percent: set `unit: ""` and `decimals` for anything else.
 
 ### Add images
 

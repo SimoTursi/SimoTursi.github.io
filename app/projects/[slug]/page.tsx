@@ -6,6 +6,7 @@ import { Chart } from "@/components/chart";
 import { Metrics } from "@/components/metrics";
 import { Pipeline } from "@/components/pipeline";
 import { ProjectImage } from "@/components/project-visual";
+import { ResultsTable } from "@/components/results-table";
 import { RevealObserver } from "@/components/reveal";
 import { Badge, BulletList, ButtonLink, Title } from "@/components/ui";
 import { profile, projects } from "@/content";
@@ -61,7 +62,7 @@ function Figures({ images }: { images: Images }) {
 
 export default async function CaseStudy({ params }: Props) {
   const project = await findProject(params);
-  const { charts, results, learned, repo, demoUrl } = project;
+  const { charts, results, learned, findings, table, limits, repo, demoUrl } = project;
   const imagesIn = (section: Images[number]["section"]) => project.images?.filter((i) => i.section === section) ?? [];
   const next = projects[(projects.indexOf(project) + 1) % projects.length];
 
@@ -125,12 +126,25 @@ export default async function CaseStudy({ params }: Props) {
             <Figures images={imagesIn("approach")} />
           </Block>
 
-          {(results || charts || imagesIn("results").length > 0) && (
+          {(results || findings || charts || table || imagesIn("results").length > 0) && (
             <Block title="Results">
               {results && (
                 <div className="max-w-3xl">
                   <BulletList items={results} muted />
                 </div>
+              )}
+              {findings && (
+                <dl className="mt-10 grid gap-8 md:grid-cols-3">
+                  {findings.map(({ topic, question, answer }) => (
+                    <div key={topic} data-reveal className="border-l border-border pl-5">
+                      <dt>
+                        <span className="eyebrow block text-accent">{topic}</span>
+                        <span className="mt-3 block text-[15px] font-semibold leading-snug">{question}</span>
+                      </dt>
+                      <dd className="mt-3 text-sm leading-[1.7] text-muted">{answer}</dd>
+                    </div>
+                  ))}
+                </dl>
               )}
               {charts && (
                 <div className={`mt-10 grid items-start gap-6 ${charts.length > 1 ? "xl:grid-cols-2" : "max-w-xl"}`}>
@@ -139,7 +153,20 @@ export default async function CaseStudy({ params }: Props) {
                   ))}
                 </div>
               )}
+              {table && (
+                <div className="mt-10">
+                  <ResultsTable table={table} />
+                </div>
+              )}
               <Figures images={imagesIn("results")} />
+            </Block>
+          )}
+
+          {limits && (
+            <Block title="Limits and next steps">
+              <div className="max-w-3xl">
+                <BulletList items={limits} muted />
+              </div>
             </Block>
           )}
 

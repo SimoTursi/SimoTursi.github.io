@@ -33,7 +33,7 @@ const barChart = z.strictObject({
   caption: text,
 });
 
-/** Two bars per row, for example share of customers against share of revenue (in percent). */
+/** Two bars per row, for example share of customers against share of revenue. */
 const pairedChart = z.strictObject({
   kind: z.literal("paired"),
   title: text,
@@ -41,11 +41,24 @@ const pairedChart = z.strictObject({
   max: z.number().positive(),
   ticks: z.array(chartValue).min(2),
   series: z.tuple([text, text]),
+  /** Printed after each value. */
+  unit: z.string().default("%"),
+  decimals: z.number().int().min(0).max(3).default(0),
   rows: z.array(z.strictObject({ label: text, values: z.tuple([chartValue, chartValue]) })).min(1),
   caption: text,
 });
 
 export const chartSchema = z.discriminatedUnion("kind", [barChart, pairedChart]);
+
+const tableSchema = z
+  .strictObject({
+    title: text,
+    columns: z.array(text).min(2),
+    /** First cell is the row name. Every row needs one cell per column. */
+    rows: z.array(z.strictObject({ cells: z.array(text), highlight: z.boolean().optional() })).min(1),
+    caption: text.optional(),
+  })
+  .refine((t) => t.rows.every((r) => r.cells.length === t.columns.length), "every row needs one cell per column");
 
 const imageSchema = z.strictObject({
   src: assetPath,
@@ -73,6 +86,10 @@ export const projectSchema = z.strictObject({
   approach: z.array(text).min(1),
   results: z.array(text).optional(),
   learned: z.array(text).optional(),
+  /** Questions the project set out to answer, with a short answer each. */
+  findings: z.array(z.strictObject({ topic: text, question: text, answer: text })).optional(),
+  table: tableSchema.optional(),
+  limits: z.array(text).optional(),
   /** Optional extras: a missing field hides its block. */
   featured: z.boolean().optional(),
   order: z.number().optional(),
@@ -162,6 +179,7 @@ export const profileSchema = z.strictObject({
 export type ProjectInput = z.input<typeof projectSchema>;
 export type Project = z.output<typeof projectSchema>;
 export type Chart = z.output<typeof chartSchema>;
+export type ResultsTable = z.output<typeof tableSchema>;
 export type SiteImage = z.output<typeof imageSchema>;
 export type Education = z.output<typeof educationSchema>;
 export type Experience = z.output<typeof experienceSchema>;
