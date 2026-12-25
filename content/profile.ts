@@ -10,7 +10,7 @@ export const profile: Profile = {
     "My goal is to become a data scientist: using machine learning and optimisation to choose the best business decision.",
   ],
   availability:
-    "Looking for a part-time student job in data science or data analysis in the Copenhagen area, from February 2027, 10 to 15 hours per week.",
+    "Open to work: part-time job from February 2027.",
   location: "Copenhagen, Denmark",
   photo: {
     src: "/images/simone.jpg",
