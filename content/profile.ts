@@ -10,7 +10,7 @@ export const profile: Profile = {
   ],
   availability:
     "Open to work: part-time job from February 2027.",
-  location: "Copenhagen, Denmark",
+  location: "Copenhagen, Denmark, from February 2027",
   photo: {
     src: "/images/simone.jpg",
     alt: "Portrait of Simone Tursi",
@@ -56,12 +56,12 @@ export const profile: Profile = {
       eyebrow: "International experience",
       title: "Every place shaped who I am today.",
       intro:
-        "Italy, Portugal, Spain, Australia and now Denmark. I keep choosing to study and work abroad, because each place teaches me something I bring to the next team.",
+        "Italy, Portugal, Spain, Australia and, from February 2027, Denmark. I keep choosing to study and work abroad, because each place teaches me something I bring to the next team.",
     },
     background: {
       eyebrow: "Background",
       title: "Education and experience",
-      intro: "Studies in Italy, Spain and Denmark, with traineeships in Australia and Portugal.",
+      intro: "Studies in Italy and Spain, traineeships in Portugal and Australia, and a master’s in Denmark from February 2027.",
     },
     skills: {
       eyebrow: "Capabilities",
@@ -98,7 +98,7 @@ export const profile: Profile = {
     },
   ],
   status: [
-    "Based in Copenhagen, starting the MSc in Business Analytics at DTU in February 2027.",
+    "Moving to Copenhagen to start the MSc in Business Analytics at DTU in February 2027.",
     "Looking for a part-time student job in data science or data analysis, 10 to 15 hours per week.",
   ],
 };
