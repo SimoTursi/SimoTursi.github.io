@@ -188,13 +188,17 @@ export function Background() {
                   {item.coursework && (
                     <>
                       <h5 className="eyebrow mb-1 mt-6 text-muted">Selected coursework</h5>
-                      <ul className="text-sm">
-                        {item.coursework.map((course) => (
-                          <li key={course} className="border-b border-border py-2.5">
-                            {course}
+                      <ul className="grid gap-x-8 text-sm sm:grid-cols-2">
+                        {item.coursework.map(({ name, grade }) => (
+                          <li key={name} className="flex items-baseline justify-between gap-4 border-b border-border py-2.5">
+                            {name}
+                            {grade && (
+                              <span className="shrink-0 whitespace-nowrap font-mono text-xs tabular-nums text-accent">{grade}</span>
+                            )}
                           </li>
                         ))}
                       </ul>
+                      {item.gradeNote && <p className="mt-3 text-xs leading-relaxed text-muted">{item.gradeNote}</p>}
                     </>
                   )}
                 </TimelineEntry>

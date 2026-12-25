@@ -114,7 +114,7 @@ Append to `education` in the same file.
   degree: "MSc in Something",
   place: "City, Country",
   details: ["Optional line."],       // optional
-  coursework: ["Course name"],       // optional
+  coursework: [{ name: "Course name", grade: "30/30" }],  // optional, grade too
 },
 ```
 

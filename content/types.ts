@@ -121,7 +121,9 @@ export const educationSchema = z.strictObject({
   school: text,
   degree: text,
   details: z.array(text).optional(),
-  coursework: z.array(text).optional(),
+  coursework: z.array(z.strictObject({ name: text, grade: text.optional() })).optional(),
+  /** Explains the grading scale, below the coursework. */
+  gradeNote: text.optional(),
 });
 
 export const experienceSchema = z.strictObject({

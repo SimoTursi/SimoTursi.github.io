@@ -29,12 +29,18 @@ export const education: Education[] = [
       "Weighted GPA 29.52/30, 3-year merit scholarship.",
     ],
     coursework: [
-      "Databases and Data Mining",
-      "Operations Research",
-      "Probability Methods in Operations Research",
-      "Linear Algebra",
-      "Computational Mathematics",
+      { name: "Databases and Data Mining", grade: "30/30" },
+      { name: "Probability Methods in Operations Research", grade: "30/30 L" },
+      { name: "Operations Research", grade: "28/30" },
+      { name: "Algorithms and Data Structures", grade: "30/30" },
+      { name: "Linear Algebra and Discrete Mathematics", grade: "30/30" },
+      { name: "Computational Mathematics", grade: "30/30" },
+      { name: "Mathematics I", grade: "30/30 L" },
+      { name: "Mathematics II", grade: "30/30 L" },
+      { name: "Software Engineering", grade: "28/30" },
+      { name: "Business Economics", grade: "29/30" },
     ],
+    gradeNote: "Italian scale: 30 is the highest grade, 18 is the pass mark. L means cum laude.",
   },
 ];
 
