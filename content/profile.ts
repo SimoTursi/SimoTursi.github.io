@@ -7,10 +7,11 @@ export const profile: Profile = {
   tagline: "Machine Learning, Data Science, AI & Operations Research for business",
   bio: [
     "Business Analytics student, starting the MSc at DTU (Honours Programme) in February 2027, after a B.S. in Computer Engineering at Università della Calabria (110/110 cum laude).",
-    "I use machine learning, AI and optimisation to answer business questions: what is likely to happen, what to do about it, and whether it is worth the cost.",
+    "My goal is to become a data scientist: using machine learning and optimisation to choose the best business decision.",
+    "Every good decision starts with a clear analysis. I use Excel, SQL and Python to clean and describe the data, and charts and dashboards that people understand at first glance.",
   ],
   availability:
-    "Available for part-time student roles in data science, machine learning, AI and optimisation, and as a data analyst, in the Copenhagen area from February 2027, 10 to 15 hours per week.",
+    "Looking for a part-time student job in data science or data analysis in the Copenhagen area, from February 2027, 10 to 15 hours per week.",
   location: "Copenhagen, Denmark",
   photo: {
     src: "/images/simone.jpg",
@@ -28,7 +29,7 @@ export const profile: Profile = {
     url: "https://simotursi.github.io",
     title: "Simone Tursi | Machine Learning, Data Science & AI for business",
     description:
-      "Portfolio of Simone Tursi, Business Analytics student at DTU from February 2027. Machine learning, data science, AI and operations research applied to business.",
+      "Portfolio of Simone Tursi, Business Analytics student at DTU from February 2027. Machine learning, data science and optimisation for business, with data analysis in Excel, SQL, Python and Power BI.",
     image: "/images/og.png",
   },
   show: {
@@ -74,7 +75,7 @@ export const profile: Profile = {
       eyebrow: "Contact",
       title: "Let’s talk about data.",
       intro:
-        "If you have a student position in data science, AI or data analysis, or a question about one of my projects, I would be glad to hear from you.",
+        "If you have a student position in data science or data analysis, or a question about one of my projects, I would be glad to hear from you.",
     },
   },
   focusAreas: [
@@ -94,12 +95,12 @@ export const profile: Profile = {
         "Optimisation and probability methods, studied in Italy and Spain, to choose the best use of limited resources.",
     },
     {
-      title: "Data Analysis & BI",
-      description: "SQL, pandas and Power BI dashboards that make the numbers clear to the people who decide.",
+      title: "Data Analysis & Visualisation",
+      description: "Excel, SQL and Python to describe what the data says, and Power BI dashboards that make it clear to the people who decide.",
     },
   ],
   status: [
     "Based in Copenhagen, starting the MSc in Business Analytics at DTU in February 2027.",
-    "Looking for a part-time student job in data science, machine learning, AI or optimisation, or as a data analyst, 10 to 15 hours per week.",
+    "Looking for a part-time student job in data science or data analysis, 10 to 15 hours per week.",
   ],
 };
