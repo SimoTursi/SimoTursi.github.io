@@ -7,6 +7,7 @@ All text and data live in `/content`. To add something, edit one entry there. Yo
 | Name, bio, availability, email, links, section titles, focus areas | `content/profile.ts` |
 | Projects | `content/projects.ts` |
 | Education, experience, extras | `content/background.ts` |
+| International journey, one entry per city | `content/journey.ts` |
 | Skills | `content/skills.ts` |
 | The CV | replace `public/documents/Simone_Tursi_CV.pdf` (no phone number, same file name) |
 

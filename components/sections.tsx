@@ -179,7 +179,7 @@ function CourseList({ courses }: { courses: Course[] }) {
 export function Background() {
   const columnTitle = "mb-6 text-sm font-semibold uppercase tracking-wide";
   return (
-    <Section id="background" white>
+    <Section id="background">
       <SectionHeading {...headings.background} />
       <div className="mt-14 grid gap-14 lg:grid-cols-2 lg:gap-16">
         {education.length > 0 && (
@@ -206,7 +206,7 @@ export function Background() {
                       <CourseList courses={item.coursework} />
                       {item.moreCoursework && (
                         <details className="group mt-5">
-                          <summary className="inline-flex h-10 cursor-pointer list-none items-center gap-2 rounded border border-border px-4 text-sm font-medium transition-colors hover:border-accent-soft hover:bg-background [&::-webkit-details-marker]:hidden">
+                          <summary className="inline-flex h-10 cursor-pointer list-none items-center gap-2 rounded border border-border px-4 text-sm font-medium transition-colors hover:border-accent-soft hover:bg-surface [&::-webkit-details-marker]:hidden">
                             <Plus aria-hidden size={14} className="transition-transform group-open:rotate-45" />
                             <span className="group-open:hidden">See all coursework</span>
                             <span className="hidden group-open:inline">Show fewer courses</span>

@@ -139,6 +139,27 @@ export const experienceSchema = z.strictObject({
 
 export const extraSchema = z.strictObject({ title: text, description: text });
 
+/* ---------- International journey ---------- */
+
+export const journeySchema = z.strictObject({
+  metrics: z.array(z.strictObject({ value: text, label: text })).optional(),
+  stops: z.array(
+    z.strictObject({
+      city: text,
+      country: text,
+      dates: text,
+      role: text,
+      /** One sentence: what this place taught me. */
+      lesson: text,
+      text,
+      /** Small extra fact under the text. */
+      note: text.optional(),
+      /** A stop that has not started yet: its dot is empty. */
+      next: z.boolean().optional(),
+    }),
+  ),
+});
+
 /* ---------- Skills ---------- */
 
 export const skillGroupSchema = z.strictObject({
@@ -170,6 +191,7 @@ export const profileSchema = z.strictObject({
     focus: z.boolean(),
     featured: z.boolean(),
     projects: z.boolean(),
+    journey: z.boolean(),
     background: z.boolean(),
     skills: z.boolean(),
     status: z.boolean(),
@@ -178,6 +200,7 @@ export const profileSchema = z.strictObject({
   headings: z.strictObject({
     focus: sectionIntro,
     projects: sectionIntro,
+    journey: sectionIntro,
     background: sectionIntro,
     skills: sectionIntro,
     status: sectionIntro,
@@ -196,5 +219,6 @@ export type Education = z.output<typeof educationSchema>;
 export type Course = z.output<typeof courseSchema>;
 export type Experience = z.output<typeof experienceSchema>;
 export type Extra = z.output<typeof extraSchema>;
+export type Journey = z.output<typeof journeySchema>;
 export type SkillGroup = z.output<typeof skillGroupSchema>;
 export type Profile = z.output<typeof profileSchema>;

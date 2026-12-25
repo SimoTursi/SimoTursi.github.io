@@ -1,3 +1,4 @@
+import { JourneySection } from "@/components/journey";
 import { RevealObserver } from "@/components/reveal";
 import { Background, Contact, Featured, Focus, Hero, Projects, Skills, Status } from "@/components/sections";
 import { featuredProject, profile } from "@/content";
@@ -23,6 +24,7 @@ export default function Home() {
       {visible.focus && <Focus />}
       {visible.featured && featuredProject && <Featured project={featuredProject} />}
       {visible.projects && <Projects />}
+      {visible.journey && <JourneySection />}
       {visible.background && <Background />}
       {visible.skills && <Skills />}
       {visible.status && <Status showContact={visible.contact} />}

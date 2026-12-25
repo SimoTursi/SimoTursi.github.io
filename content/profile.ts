@@ -35,6 +35,7 @@ export const profile: Profile = {
     focus: true,
     featured: true,
     projects: true,
+    journey: true,
     background: true,
     skills: true,
     status: true,
@@ -51,6 +52,12 @@ export const profile: Profile = {
       eyebrow: "Projects",
       title: "Selected projects",
       intro: "One project at a time: use the buttons, the left and right arrow keys, or a swipe.",
+    },
+    journey: {
+      eyebrow: "International experience",
+      title: "Every place shaped who I am today.",
+      intro:
+        "Italy, Portugal, Spain, Australia and now Denmark. I keep choosing to study and work abroad, because each place teaches me something I bring to the next team.",
     },
     background: {
       eyebrow: "Background",

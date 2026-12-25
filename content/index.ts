@@ -2,6 +2,7 @@ import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { z } from "zod";
 import * as background from "./background";
+import { journey as rawJourney } from "./journey";
 import { profile as rawProfile } from "./profile";
 import { projects as rawProjects } from "./projects";
 import { skillGroups as rawSkills } from "./skills";
@@ -9,6 +10,7 @@ import {
   educationSchema,
   experienceSchema,
   extraSchema,
+  journeySchema,
   profileSchema,
   projectSchema,
   skillGroupSchema,
@@ -32,6 +34,7 @@ const newestFirst = <T extends { start: string }>(items: T[]) =>
 
 export const profile = check("profile.ts", profileSchema, rawProfile);
 export const skillGroups = check("skills.ts", z.array(skillGroupSchema), rawSkills);
+export const journey = check("journey.ts", journeySchema, rawJourney);
 export const education = newestFirst(check("background.ts", z.array(educationSchema), background.education));
 export const experience = newestFirst(check("background.ts", z.array(experienceSchema), background.experience));
 export const extras = check("background.ts", z.array(extraSchema), background.extras);
