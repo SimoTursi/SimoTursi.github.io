@@ -4,13 +4,13 @@ export const profile: Profile = {
   name: "Simone Tursi",
   monogram: "ST",
   eyebrow: "DTU · University of Melbourne · UPV · Università della Calabria",
-  tagline: "Machine Learning, Data Analysis & BI",
+  tagline: "Machine Learning, Data Science, AI & Operations Research for business",
   bio: [
     "Business Analytics student, starting the MSc at DTU (Honours Programme) in February 2027, after a B.S. in Computer Engineering at Università della Calabria (110/110 cum laude).",
-    "My work combines machine learning, data analysis and BI to turn messy data into decisions people can trust.",
+    "I use machine learning, AI and optimisation to answer business questions: what is likely to happen, what to do about it, and whether it is worth the cost.",
   ],
   availability:
-    "Available for part-time student roles in the Copenhagen area from February 2027, 10 to 15 hours per week.",
+    "Available for part-time student roles in data science, machine learning, AI and optimisation, and as a data analyst, in the Copenhagen area from February 2027, 10 to 15 hours per week.",
   location: "Copenhagen, Denmark",
   photo: {
     src: "/images/simone.jpg",
@@ -26,9 +26,9 @@ export const profile: Profile = {
   },
   seo: {
     url: "https://simotursi.github.io",
-    title: "Simone Tursi | Business Analytics, Machine Learning & BI",
+    title: "Simone Tursi | Machine Learning, Data Science & AI for business",
     description:
-      "Portfolio of Simone Tursi, Business Analytics student at DTU from February 2027. Machine learning, data analysis and BI projects.",
+      "Portfolio of Simone Tursi, Business Analytics student at DTU from February 2027. Machine learning, data science, AI and operations research applied to business.",
     image: "/images/og.png",
   },
   show: {
@@ -44,9 +44,9 @@ export const profile: Profile = {
   headings: {
     focus: {
       eyebrow: "Areas of focus",
-      title: "From raw data to a clear decision.",
+      title: "Models that lead to a business decision.",
       intro:
-        "I like the whole path: cleaning the data, testing a model against a simpler alternative, and presenting the result so that someone can act on it.",
+        "I start from the decision to be made, test every model against a simpler alternative, and present the result so that someone can act on it.",
     },
     projects: {
       eyebrow: "Projects",
@@ -74,26 +74,32 @@ export const profile: Profile = {
       eyebrow: "Contact",
       title: "Let’s talk about data.",
       intro:
-        "If you have a student position in data or analytics, or a question about one of my projects, I would be glad to hear from you.",
+        "If you have a student position in data science, AI or data analysis, or a question about one of my projects, I would be glad to hear from you.",
     },
   },
   focusAreas: [
     {
-      title: "Machine Learning & NLP",
+      title: "Machine Learning & AI",
       description:
-        "Multilingual transformers, graph neural networks and LLMs, evaluated against baselines over several folds.",
+        "Transformers, graph neural networks and LLMs, used where they beat a simpler model and are worth their cost.",
     },
     {
-      title: "Data & Customer Analytics",
-      description: "Data cleaning, segmentation and churn modelling with SQL, pandas and scikit-learn.",
+      title: "Data Science",
+      description:
+        "Customer segmentation and churn prediction on real transactions, validated over time and measured in expected value.",
     },
     {
-      title: "BI & Visualisation",
-      description: "Power BI dashboards built with Power Query and DAX, checked against the Python results.",
+      title: "Operations Research",
+      description:
+        "Optimisation and probability methods, studied in Italy and Spain, to choose the best use of limited resources.",
+    },
+    {
+      title: "Data Analysis & BI",
+      description: "SQL, pandas and Power BI dashboards that make the numbers clear to the people who decide.",
     },
   ],
   status: [
     "Based in Copenhagen, starting the MSc in Business Analytics at DTU in February 2027.",
-    "Looking for a part-time student job in data or analytics, 10 to 15 hours per week.",
+    "Looking for a part-time student job in data science, machine learning, AI or optimisation, or as a data analyst, 10 to 15 hours per week.",
   ],
 };

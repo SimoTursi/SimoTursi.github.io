@@ -3,7 +3,7 @@ import type { SkillGroup } from "./types";
 export const skillGroups: SkillGroup[] = [
   {
     title: "Programming & Data",
-    items: ["Python", "SQL", "Pandas", "NumPy", "Java", "Git", "GitHub", "Slurm / HPC", "Data cleaning", "Statistics"],
+    items: ["Python", "SQL", "Pandas", "NumPy", "Java", "Git", "GitHub", "Slurm / HPC", "Data cleaning", "Statistics", "Operations Research"],
   },
   {
     title: "ML & AI",

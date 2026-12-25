@@ -33,7 +33,7 @@ export function Hero({ showProjects, showContact }: { showProjects: boolean; sho
           <h1 className="mt-5 text-[clamp(2.5rem,1.6rem+4vw,4.5rem)] font-semibold leading-none tracking-[-0.035em]">
             {profile.name}
           </h1>
-          <p className="mt-5 text-xl font-medium leading-snug tracking-[-0.015em] sm:text-2xl">{profile.tagline}</p>
+          <p className="mt-5 text-balance text-xl font-medium leading-snug tracking-[-0.015em] sm:text-2xl">{profile.tagline}</p>
           <div className="mt-7 grid max-w-xl gap-4 leading-[1.7] text-muted">
             {profile.bio.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
@@ -73,7 +73,7 @@ export function Focus() {
   return (
     <Section id="focus">
       <SectionHeading {...headings.focus} />
-      <ul className="mt-14 grid gap-8 md:grid-cols-3">
+      <ul className="mt-14 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
         {profile.focusAreas.map((area, i) => (
           <li key={area.title} data-reveal style={stagger(i)} className="border-l border-border pl-6">
             <h3 className="text-lg font-semibold tracking-[-0.01em]">{area.title}</h3>
