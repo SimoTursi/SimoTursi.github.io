@@ -157,7 +157,7 @@ export const projects: ProjectInput[] = [
         caption: "Checking the twin: the reference models score similarly on the official data and on the twin, which makes the comparison fair.",
       },
     ],
-    cover: { from: "images", index: 0 },
+    cover: { from: "images", index: 1 },
     repo: "https://github.com/SimoTursi/Dangling-Aware-Cross-Lingual-Entity-Alignment",
   },
   {

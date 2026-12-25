@@ -3,8 +3,14 @@ import { ProjectVisual } from "./project-visual";
 import { ButtonLink, Chip, Title } from "./ui";
 
 export function ProjectCard({ project, number }: { project: Project; number: number }) {
+  const cover = project.cover?.from === "images" ? project.images?.[project.cover.index] : undefined;
+  // Very wide images, such as diagrams, get more room to stay readable.
+  const columns = cover && cover.width / cover.height > 2.4 ? "lg:grid-cols-[2fr_3fr]" : "lg:grid-cols-2";
+
   return (
-    <article className="grid h-full content-start items-center gap-8 rounded border border-border bg-surface p-5 sm:p-8 lg:grid-cols-2 lg:content-stretch lg:gap-12 lg:p-10">
+    <article
+      className={`grid h-full content-start items-center gap-8 rounded border border-border bg-surface p-5 sm:p-8 lg:content-stretch lg:gap-12 lg:p-10 ${columns}`}
+    >
       <div>
         <p className="font-mono text-5xl font-medium tracking-tight text-accent lg:text-6xl">
           {String(number).padStart(2, "0")}
