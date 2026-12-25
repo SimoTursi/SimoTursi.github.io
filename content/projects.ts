@@ -1,0 +1,172 @@
+import type { ProjectInput } from "./types";
+
+export const projects: ProjectInput[] = [
+  {
+    slug: "cross-lingual-entity-alignment",
+    title: "Dangling-Aware Cross-Lingual Entity Alignment",
+    featured: true,
+    order: 1,
+    tags: ["NLP", "Graph Neural Networks", "LLMs"],
+    badge: "Bachelor’s thesis · University of Melbourne",
+    summary:
+      "Matching the entities of two knowledge graphs written in different languages, and recognising the ones that have no counterpart.",
+    role: "Visiting Research Student, Erasmus+",
+    date: "Aug to Nov 2026",
+    stack: ["Python", "PyTorch", "Hugging Face", "Slurm"],
+    metrics: [
+      { value: "0.80 to 0.99", label: "F1 across the datasets" },
+      { value: "9", label: "benchmark datasets published" },
+      { value: "+0.20", label: "largest F1 gain from the router and LLM" },
+      { value: "6", label: "baselines, over 5 folds" },
+    ],
+    scope: [
+      "Entity names and graph structure used together",
+      "Rejection of entities without a counterpart",
+      "Uncertain cases sent to a local open-weight LLM",
+      "Nine datasets built from raw DBpedia data",
+      "Evaluation over 5 folds on an HPC cluster",
+    ],
+    contributions: [
+      "Adapted two existing alignment models, one based on names and one on graph structure, by adding a loss term for entities without a counterpart.",
+      "Fused the two models and selected the best combination on validation data.",
+      "Built a logistic-regression router that sends only the uncertain cases to the LLM.",
+      "Published 9 benchmark datasets, including the first English-Italian one with labelled unmatched entities.",
+    ],
+    pipeline: ["Name model", "Graph model", "Fusion", "Router", "Local LLM"],
+    problem: [
+      "Knowledge graphs in different languages often describe the same people, places and works. Entity alignment finds those pairs, so the graphs can be connected.",
+      "In real data, many entities have no counterpart in the other graph: they are called dangling. A useful system has to match the right pairs and also say when there is no match. Both kinds of mistake count as errors in the evaluation.",
+    ],
+    approach: [
+      "A fine-tuned multilingual transformer compares entity names, and a relational graph neural network compares the structure around them. Both start from models designed by other authors (ContrastEA and SE-GNN), extended with the Background Ranking loss of DBP2.0.",
+      "A fusion step combines the two, chosen on validation data among 24 configurations, and produces a shortlist of 25 candidates for each entity.",
+      "A logistic-regression router predicts which answers are likely to be wrong. Only those go to a local open-weight LLM, which picks one of the 25 candidates or answers NONE.",
+      "Everything was evaluated against 6 baselines over 5 folds, as Slurm GPU jobs on the Spartan HPC cluster, with up to 24,000 LLM calls per fold.",
+    ],
+    results: [
+      "F1 of 0.80 to 0.99 on 9 datasets (0.955 on English-Italian), against 0.08 to 0.42 for the DBP2.0 reference models.",
+      "Routing the uncertain cases to the LLM raised F1 by up to 0.20.",
+      "The name model alone reaches 0.946 F1 on English-French, but only 0.638 on English-Japanese.",
+      "Code, datasets and model outputs are public, so the later stages of the pipeline can be run again.",
+    ],
+    learned: [
+      "The language pair sets the difficulty: names carry most of the signal between English and French, and much less between English and Japanese.",
+      "A small, simple model can decide when a large one is worth calling.",
+    ],
+    charts: [
+      {
+        kind: "bars",
+        title: "F1 score, lowest to highest result",
+        axisLabel: "F1 score",
+        max: 1,
+        ticks: [0, 0.25, 0.5, 0.75, 1],
+        rows: [
+          { label: "This thesis", from: 0.8, to: 0.99, highlight: true },
+          { label: "DBP2.0 reference models", from: 0.08, to: 0.42 },
+        ],
+        caption: "Each bar spans the lowest to the highest F1. Higher is better.",
+      },
+      {
+        kind: "bars",
+        title: "F1 score of the name model alone",
+        axisLabel: "F1 score",
+        max: 1,
+        ticks: [0, 0.25, 0.5, 0.75, 1],
+        decimals: 3,
+        rows: [
+          { label: "English-French", value: 0.946, highlight: true },
+          { label: "English-Japanese", value: 0.638 },
+        ],
+        caption: "Names alone work well for English and French, and less well for English and Japanese.",
+      },
+    ],
+    cover: { from: "charts", index: 1 },
+    repo: "https://github.com/SimoTursi/Dangling-Aware-Cross-Lingual-Entity-Alignment",
+  },
+  {
+    slug: "retail-churn-segmentation",
+    title: "Retail Customer Churn and Segmentation",
+    order: 2,
+    tags: ["Customer Analytics", "Machine Learning", "BI"],
+    summary:
+      "Two years of transactions from a UK online retailer, used to decide which customers should get a retention offer and what return to expect.",
+    role: "Personal project",
+    date: "2026",
+    stack: ["Python", "SQL", "Power BI", "scikit-learn"],
+    metrics: [
+      { value: "1.07M", label: "transactions analysed" },
+      { value: "4", label: "stable customer segments" },
+      { value: "0.78", label: "ROC-AUC of the churn model" },
+      { value: "£8,441", label: "expected net return" },
+    ],
+    pipeline: ["Clean data", "Segments", "Churn model", "Expected value", "Dashboard"],
+    problem: [
+      "A CRM team has a limited budget for retention offers. Which customers should get one, which offer, and what return can the team expect?",
+      "Nobody cancels a subscription in retail, so churn has to be defined first. 90% of repeat purchases happen within 148 days, so a customer counts as churned after 150 days without buying.",
+    ],
+    approach: [
+      "Cleaned 1.07M transactions into 770k sales by removing duplicates, returns, cancelled orders and non-product codes.",
+      "Grouped customers with K-means on recency, frequency and spend. Four groups stayed stable on random subsamples (ARI 0.98).",
+      "Compared a recency rule, logistic regression and XGBoost with a split by time, so the model never sees the future.",
+      "Combined churn probability, customer value, margin and offer cost into one expected value per customer, and chose the best offer or none.",
+      "Rebuilt the pipeline in 6 SQL queries checked against pandas, and delivered a Power BI dashboard with a campaign simulator.",
+    ],
+    results: [
+      "Logistic regression reached a ROC-AUC of 0.78, against 0.73 for the recency rule. XGBoost did not beat it, so the simpler model was kept.",
+      "1,054 of 4,250 active customers are worth contacting, at a cost of £12,460 and with an expected net return of £8,441.",
+      "The return depends on assumptions that are not in the data: a 30% margin and a strong offer that wins back 20% of likely churners. If the true rate is 10%, the full campaign would lose about £2,000.",
+    ],
+    learned: [
+      "Targeting value beats targeting risk: many likely churners spend too little to cover the cost of an offer.",
+      "A complex model has to earn its place against a simple rule.",
+      "When a result rests on an assumption, start small, keep a control group and measure.",
+    ],
+    charts: [
+      {
+        kind: "paired",
+        title: "Share of customers and revenue by segment",
+        axisLabel: "Share of total (%)",
+        max: 80,
+        ticks: [0, 20, 40, 60, 80],
+        series: ["Customers", "Revenue"],
+        rows: [
+          { label: "Best customers", values: [20, 74] },
+          { label: "Slipping", values: [25, 16] },
+          { label: "Recent, occasional", values: [22, 6] },
+          { label: "Lost", values: [34, 4] },
+        ],
+        caption: "One customer in five brings in about three quarters of revenue. Shares are rounded.",
+      },
+      {
+        kind: "bars",
+        title: "Churn model against a simple rule",
+        axisLabel: "ROC-AUC",
+        max: 1,
+        ticks: [0, 0.25, 0.5, 0.75, 1],
+        rows: [
+          { label: "Logistic regression", value: 0.78, highlight: true },
+          { label: "Recency rule", value: 0.73 },
+        ],
+        caption: "Test period: July 2011, 4,309 customers. A random guess scores 0.50.",
+      },
+    ],
+    images: [
+      {
+        src: "/images/projects/retail-churn-segmentation/retention-campaign.webp",
+        alt: "Power BI page with a retention campaign simulator: dropdowns for recovery rate and offer costs, campaign totals and a list of customers with the recommended action",
+        width: 1601,
+        height: 900,
+        caption: "Campaign simulator: change the assumptions and the target list updates.",
+      },
+      {
+        src: "/images/projects/retail-churn-segmentation/overview.webp",
+        alt: "Overview page of the Power BI dashboard for the retail business",
+        width: 1601,
+        height: 900,
+        caption: "Overview page of the dashboard.",
+      },
+    ],
+    cover: { from: "charts", index: 0 },
+    repo: "https://github.com/SimoTursi/retail-churn-segmentation",
+  },
+];

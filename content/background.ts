@@ -1,0 +1,76 @@
+import type { Education, Experience, Extra } from "./types";
+
+export const education: Education[] = [
+  {
+    start: "2027-02",
+    dates: "From Feb 2027",
+    school: "Technical University of Denmark (DTU)",
+    degree: "MSc Engineering in Business Analytics",
+    place: "Kongens Lyngby, Denmark",
+    tag: "Honours Programme",
+    details: ["DTU Honours Programme, top 10% of admitted MSc students."],
+  },
+  {
+    start: "2025-08",
+    dates: "Aug 2025 to Jan 2026",
+    school: "Universitat Politècnica de València",
+    degree: "Exchange, School of Telecommunications Engineering",
+    place: "Valencia, Spain",
+    tag: "Erasmus+",
+  },
+  {
+    start: "2023-09",
+    dates: "Sept 2023 to Dec 2026",
+    school: "Università della Calabria",
+    degree: "B.S. in Computer Engineering",
+    place: "Rende, Italy",
+    details: [
+      "110/110 cum laude, with honorable mention for academic career and thesis.",
+      "Weighted GPA 29.52/30, 3-year merit scholarship.",
+    ],
+    coursework: [
+      "Databases and Data Mining",
+      "Operations Research",
+      "Probability Methods in Operations Research",
+      "Linear Algebra",
+      "Computational Mathematics",
+    ],
+  },
+];
+
+export const experience: Experience[] = [
+  {
+    start: "2026-08",
+    dates: "Aug to Nov 2026",
+    organisation: "University of Melbourne",
+    role: "Visiting Research Student",
+    place: "Melbourne, Australia",
+    tag: "Erasmus+ Traineeship",
+    description:
+      "Bachelor’s thesis on cross-lingual entity alignment: combined a multilingual transformer, a graph neural network and a local LLM in PyTorch, and published 9 benchmark datasets.",
+  },
+  {
+    start: "2024-08",
+    dates: "Aug to Sept 2024",
+    organisation: "EUTech Engineers Association",
+    role: "Programming Intern",
+    place: "Lisbon, Portugal",
+    tag: "Erasmus+ Traineeship",
+    description: "Delivered web modules in Python and Java with MySQL for several clients, in a team from 6 countries.",
+  },
+];
+
+export const extras: Extra[] = [
+  {
+    title: "Volunteer, Special Olympics Italia",
+    description: "Helped organise European basketball and football weeks.",
+  },
+  {
+    title: "Certified football referee, 2020 to 2025",
+    description: "Officiated 75+ matches, up to the Eccellenza league.",
+  },
+  {
+    title: "Runner",
+    description: "Lisbon Half Marathon 2024, Valencia Marathon 2025, Melbourne Half Marathon 2026.",
+  },
+];

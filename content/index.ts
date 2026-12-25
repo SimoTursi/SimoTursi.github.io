@@ -1,0 +1,59 @@
+import { existsSync } from "node:fs";
+import { join } from "node:path";
+import { z } from "zod";
+import * as background from "./background";
+import { profile as rawProfile } from "./profile";
+import { projects as rawProjects } from "./projects";
+import { skillGroups as rawSkills } from "./skills";
+import {
+  educationSchema,
+  experienceSchema,
+  extraSchema,
+  profileSchema,
+  projectSchema,
+  skillGroupSchema,
+} from "./types";
+
+/** Validates content at build time and stops the build with a readable message. */
+function check<S extends z.ZodType>(file: string, schema: S, data: unknown): z.output<S> {
+  const result = schema.safeParse(data);
+  if (result.success) return result.data;
+  throw new Error(`\n\nContent error in content/${file}\n${z.prettifyError(result.error)}\n`);
+}
+
+function assertAsset(file: string, path: string) {
+  if (!existsSync(join(process.cwd(), "public", path))) {
+    throw new Error(`\n\nContent error in content/${file}\nFile not found: public${path}\n`);
+  }
+}
+
+const newestFirst = <T extends { start: string }>(items: T[]) =>
+  [...items].sort((a, b) => b.start.localeCompare(a.start));
+
+export const profile = check("profile.ts", profileSchema, rawProfile);
+export const skillGroups = check("skills.ts", z.array(skillGroupSchema), rawSkills);
+export const education = newestFirst(check("background.ts", z.array(educationSchema), background.education));
+export const experience = newestFirst(check("background.ts", z.array(experienceSchema), background.experience));
+export const extras = check("background.ts", z.array(extraSchema), background.extras);
+
+/** Projects with an `order` come first, the others keep their position in the file. */
+export const projects = check("projects.ts", z.array(projectSchema), rawProjects)
+  .map((project, index) => ({ project, index }))
+  .sort((a, b) => (a.project.order ?? Infinity) - (b.project.order ?? Infinity) || a.index - b.index)
+  .map(({ project }) => project);
+
+export const featuredProject = projects.find((p) => p.featured);
+
+for (const path of [profile.cv, profile.photo.src, profile.seo.image]) assertAsset("profile.ts", path);
+
+const seen = new Set<string>();
+for (const p of projects) {
+  if (seen.has(p.slug)) throw new Error(`\n\nContent error in content/projects.ts\nDuplicate slug: ${p.slug}\n`);
+  seen.add(p.slug);
+  p.images?.forEach((image) => assertAsset("projects.ts", image.src));
+  if (p.cover && !p[p.cover.from]?.[p.cover.index]) {
+    throw new Error(
+      `\n\nContent error in content/projects.ts\n${p.slug}: cover points to ${p.cover.from}[${p.cover.index}], which does not exist\n`,
+    );
+  }
+}
