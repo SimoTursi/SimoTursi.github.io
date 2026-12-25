@@ -146,7 +146,7 @@ Add a word to `items` in `content/skills.ts`, or append a new group:
 { title: "Cloud", items: ["Azure"] },
 ```
 
-The star map places new skills and draws the lines by itself: skills of the same group are joined together. A group with `plain: true` (like Languages) is a simple line under the map.
+The star map places new skills and draws the lines by itself: skills of the same group are joined together and share a colour, explained by the legend. The colours are `--field-1` to `--field-5` in `app/globals.css`. A group with `plain: true` (like Languages) is a simple line under the map.
 
 ## Hide a section
 

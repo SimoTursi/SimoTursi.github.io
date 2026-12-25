@@ -285,27 +285,27 @@ export function Skills({ locale }: { locale: Locale }) {
   return (
     <section
       id="skills"
-      className="on-dark overflow-hidden border-t border-border bg-dark-surface py-20 text-dark-foreground lg:py-28"
+      className="on-dark overflow-hidden border-t border-border bg-dark-surface py-12 text-dark-foreground"
     >
       <div className="container-page">
         <div data-reveal className="mx-auto max-w-2xl text-center">
           <p className="eyebrow text-dark-muted">{eyebrow}</p>
-          <h2 className="heading-2 mt-4">{title}</h2>
-          {intro && <p className="mt-5 text-lg leading-[1.7] text-dark-muted">{intro}</p>}
+          <h2 className="heading-2 mt-3">{title}</h2>
+          {intro && <p className="mt-3 leading-relaxed text-dark-muted">{intro}</p>}
         </div>
         {stars.length > 0 && (
-          <div className="mt-14">
+          <div className="mt-6">
             <Constellation
               stars={stars}
-              wide={buildStarMap(stars, { columns: 7, cellWidth: 168, cellHeight: 160, jitterX: 0.24, jitterY: 0.1, fill: "columns" })}
-              compact={buildStarMap(stars, { columns: 3, cellWidth: 109, cellHeight: 108, jitterX: 0.1, jitterY: 0.06, fill: "rows" })}
+              wide={buildStarMap(stars, { columns: 9, cellWidth: 131, cellHeight: 112, jitterX: 0.16, jitterY: 0.08, fill: "columns" })}
+              compact={buildStarMap(stars, { columns: 3, cellWidth: 109, cellHeight: 58, jitterX: 0.04, jitterY: 0.02, fill: "rows" })}
             />
           </div>
         )}
         {plain.map((group) => (
-          <div key={group.title} data-reveal className="mt-12 text-center">
+          <div key={group.title} data-reveal className="mt-6 flex flex-wrap items-baseline justify-center gap-x-6 gap-y-1">
             <h3 className="eyebrow text-dark-muted">{group.title}</h3>
-            <ul className="mt-3 flex flex-wrap justify-center gap-x-6 gap-y-1 text-[15px]">
+            <ul className="flex flex-wrap justify-center gap-x-6 gap-y-1 text-sm">
               {group.items.map((item) => (
                 <li key={item}>{item}</li>
               ))}
