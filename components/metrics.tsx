@@ -1,0 +1,17 @@
+import type { Project } from "@/content/types";
+import { CountUp } from "./count-up";
+
+export function Metrics({ items }: { items: NonNullable<Project["metrics"]> }) {
+  return (
+    <dl data-reveal className="grid grid-cols-2 border-l border-t border-border lg:grid-cols-4">
+      {items.map(({ value, label }) => (
+        <div key={label} className="flex flex-col-reverse justify-end gap-2 border-b border-r border-border p-4 sm:p-6">
+          <dt className="text-sm leading-snug text-muted">{label}</dt>
+          <dd className="whitespace-nowrap font-mono text-lg font-medium tracking-tight sm:text-2xl">
+            <CountUp value={value} />
+          </dd>
+        </div>
+      ))}
+    </dl>
+  );
+}

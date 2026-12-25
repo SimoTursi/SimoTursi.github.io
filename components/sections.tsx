@@ -1,0 +1,346 @@
+import { MapPin } from "lucide-react";
+import Image from "next/image";
+import { education, experience, extras, profile, projects, skillGroups } from "@/content";
+import type { Project } from "@/content/types";
+import { Carousel } from "./carousel";
+import { Chart } from "./chart";
+import { CopyEmail } from "./copy-email";
+import { Metrics } from "./metrics";
+import { Pipeline } from "./pipeline";
+import { ProjectCard } from "./project-card";
+import { ProjectVisual } from "./project-visual";
+import { Badge, BulletList, ButtonLink, Chip, SectionHeading, Title } from "./ui";
+
+const { headings, links } = profile;
+const stagger = (i: number) => ({ "--i": i }) as React.CSSProperties;
+
+function Section({ id, white, children }: { id: string; white?: boolean; children: React.ReactNode }) {
+  return (
+    <section id={id} className={`border-t border-border py-20 lg:py-28 ${white ? "bg-surface" : ""}`}>
+      <div className="container-page">{children}</div>
+    </section>
+  );
+}
+
+export function Hero({ showProjects, showContact }: { showProjects: boolean; showContact: boolean }) {
+  const { photo } = profile;
+  return (
+    <section id="about" className="graph-paper relative isolate overflow-hidden pb-16 pt-12 sm:pt-16 lg:pb-24 lg:pt-24">
+      <div className="container-page grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_24rem] lg:gap-20">
+        <div>
+          <p className="eyebrow text-muted">{profile.eyebrow}</p>
+          <h1 className="mt-5 text-[clamp(2.5rem,1.6rem+4vw,4.5rem)] font-semibold leading-none tracking-[-0.035em]">
+            {profile.name}
+          </h1>
+          <p className="mt-5 text-xl font-medium leading-snug tracking-[-0.015em] sm:text-2xl">{profile.tagline}</p>
+          <div className="mt-7 grid max-w-xl gap-4 leading-[1.7] text-muted">
+            {profile.bio.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
+          </div>
+          {profile.availability && (
+            <p className="mt-7 max-w-xl border-l-2 border-accent pl-3.5 text-sm leading-relaxed">{profile.availability}</p>
+          )}
+          <div className="mt-8 flex flex-wrap gap-3">
+            {showProjects && (
+              <ButtonLink href="/#projects" variant="primary" arrow="right">
+                Explore my work
+              </ButtonLink>
+            )}
+            <ButtonLink href={profile.cv} arrow="out">
+              View CV
+            </ButtonLink>
+            {showContact && <ButtonLink href="/#contact">Contact</ButtonLink>}
+          </div>
+          <p className="mt-9 font-mono text-xs text-muted">{profile.location}</p>
+        </div>
+        <Image
+          src={photo.src}
+          alt={photo.alt}
+          width={photo.width}
+          height={photo.height}
+          loading="eager"
+          fetchPriority="high"
+          className="mx-auto aspect-[4/5] w-full max-w-sm rounded border border-border object-cover shadow-[0_12px_40px_-16px_rgb(17_24_32/0.25)]"
+        />
+      </div>
+    </section>
+  );
+}
+
+export function Focus() {
+  return (
+    <Section id="focus">
+      <SectionHeading {...headings.focus} />
+      <ul className="mt-14 grid gap-8 md:grid-cols-3">
+        {profile.focusAreas.map((area, i) => (
+          <li key={area.title} data-reveal style={stagger(i)} className="border-l border-border pl-6">
+            <h3 className="text-lg font-semibold tracking-[-0.01em]">{area.title}</h3>
+            <p className="mt-3 text-[15px] leading-[1.7] text-muted">{area.description}</p>
+          </li>
+        ))}
+      </ul>
+    </Section>
+  );
+}
+
+export function Featured({ project }: { project: Project }) {
+  const chart = project.charts?.[0];
+  return (
+    <Section id="featured" white>
+      <div data-reveal className="max-w-3xl">
+        <p className="eyebrow text-accent">Featured project</p>
+        <h2 className="heading-2 mb-5 mt-4"><Title>{project.title}</Title></h2>
+        {project.badge && <Badge>{project.badge}</Badge>}
+        <p className="mt-5 text-lg leading-[1.7] text-muted">{project.summary}</p>
+      </div>
+      {project.metrics && (
+        <div className="mt-10">
+          <Metrics items={project.metrics} />
+        </div>
+      )}
+      <div className="mt-12 grid gap-12 lg:grid-cols-2 lg:gap-16">
+        <div>
+          {project.scope && (
+            <div data-reveal className="mb-10">
+              <h3 className="eyebrow mb-4 text-muted">Project scope</h3>
+              <BulletList items={project.scope} columns />
+            </div>
+          )}
+          {project.contributions && (
+            <div data-reveal className="mb-10">
+              <h3 className="eyebrow mb-4 text-muted">My contributions</h3>
+              <BulletList items={project.contributions} muted />
+            </div>
+          )}
+          <ButtonLink href={`/projects/${project.slug}/`} variant="primary" arrow="right">
+            Read case study
+          </ButtonLink>
+        </div>
+        <div>
+          {chart ? <Chart chart={chart} /> : <ProjectVisual project={project} />}
+          {project.pipeline && (
+            <div className="mt-10">
+              <h3 className="eyebrow mb-5 text-muted">Pipeline</h3>
+              <Pipeline steps={project.pipeline} />
+            </div>
+          )}
+        </div>
+      </div>
+    </Section>
+  );
+}
+
+export function Projects() {
+  return (
+    <Section id="projects">
+      <SectionHeading {...headings.projects} intro={undefined} />
+      {projects.length > 1 && headings.projects.intro && (
+        <p className="carousel-ui mt-4 text-muted">{headings.projects.intro}</p>
+      )}
+      <div className="mt-10">
+        <Carousel titles={projects.map((p) => p.title)}>
+          {projects.map((project, i) => (
+            <ProjectCard key={project.slug} project={project} number={i + 1} />
+          ))}
+        </Carousel>
+      </div>
+    </Section>
+  );
+}
+
+type EntryProps = { title: string; subtitle: string; dates: string; place: string; tag?: string; children?: React.ReactNode };
+
+function TimelineEntry({ title, subtitle, dates, place, tag, children }: EntryProps) {
+  return (
+    <li data-reveal className="border-t border-border py-8">
+      <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+        <h4 className="text-lg font-semibold tracking-[-0.01em]">{title}</h4>
+        <p className="font-mono text-xs text-muted">{dates}</p>
+      </div>
+      <p className="mt-1.5 text-[15px] text-accent">{subtitle}</p>
+      <div className="mt-2 flex flex-wrap items-center gap-3 text-sm text-muted">
+        {place}
+        {tag && <Chip>{tag}</Chip>}
+      </div>
+      {children}
+    </li>
+  );
+}
+
+export function Background() {
+  const columnTitle = "mb-6 text-sm font-semibold uppercase tracking-wide";
+  return (
+    <Section id="background" white>
+      <SectionHeading {...headings.background} />
+      <div className="mt-14 grid gap-14 lg:grid-cols-2 lg:gap-16">
+        {education.length > 0 && (
+          <div>
+            <h3 className={columnTitle}>Education</h3>
+            <ul>
+              {education.map((item) => (
+                <TimelineEntry
+                  key={item.school + item.start}
+                  title={item.school}
+                  subtitle={item.degree}
+                  dates={item.dates}
+                  place={item.place}
+                  tag={item.tag}
+                >
+                  {item.details && (
+                    <div className="mt-4">
+                      <BulletList items={item.details} muted />
+                    </div>
+                  )}
+                  {item.coursework && (
+                    <>
+                      <h5 className="eyebrow mb-1 mt-6 text-muted">Selected coursework</h5>
+                      <ul className="text-sm">
+                        {item.coursework.map((course) => (
+                          <li key={course} className="border-b border-border py-2.5">
+                            {course}
+                          </li>
+                        ))}
+                      </ul>
+                    </>
+                  )}
+                </TimelineEntry>
+              ))}
+            </ul>
+          </div>
+        )}
+        <div>
+          {experience.length > 0 && (
+            <>
+              <h3 className={columnTitle}>Experience</h3>
+              <ul>
+                {experience.map((item) => (
+                  <TimelineEntry
+                    key={item.organisation + item.start}
+                    title={item.organisation}
+                    subtitle={item.role}
+                    dates={item.dates}
+                    place={item.place}
+                    tag={item.tag}
+                  >
+                    <p className="mt-4 text-[15px] leading-[1.7] text-muted">{item.description}</p>
+                  </TimelineEntry>
+                ))}
+              </ul>
+            </>
+          )}
+          {extras.length > 0 && (
+            <div className="mt-8">
+              <h3 className={columnTitle}>Beyond work</h3>
+              <ul>
+                {extras.map((item) => (
+                  <li key={item.title} data-reveal className="border-t border-border py-5">
+                    <h4 className="text-[15px] font-semibold">{item.title}</h4>
+                    <p className="mt-1 text-sm leading-relaxed text-muted">{item.description}</p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+          <div className="mt-6">
+            <ButtonLink href={profile.cv} arrow="out">
+              View full CV
+            </ButtonLink>
+          </div>
+        </div>
+      </div>
+    </Section>
+  );
+}
+
+export function Skills() {
+  return (
+    <Section id="skills">
+      <SectionHeading {...headings.skills} />
+      <ul className="mt-14 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+        {skillGroups.map((group, i) => (
+          <li key={group.title} data-reveal style={stagger(i)} className="border-l border-border pl-6">
+            <h3 className="eyebrow text-accent">{group.title}</h3>
+            <ul className="mt-4 flex flex-wrap gap-2">
+              {group.items.map((item) => (
+                <li key={item} className="rounded-sm border border-border bg-surface px-2.5 py-1 text-sm">
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </li>
+        ))}
+      </ul>
+    </Section>
+  );
+}
+
+export function Status({ showContact }: { showContact: boolean }) {
+  return (
+    <section className="graph-paper graph-paper-dark on-dark relative isolate bg-dark py-20 text-dark-foreground lg:py-28">
+      <div className="container-page grid gap-8 lg:grid-cols-[22rem_minmax(0,1fr)] lg:gap-16">
+        <div data-reveal>
+          <p className="eyebrow text-dark-muted">{headings.status.eyebrow}</p>
+          <h2 className="mt-4 text-3xl font-semibold tracking-[-0.025em] sm:text-4xl">{headings.status.title}</h2>
+        </div>
+        <div data-reveal>
+          <div className="grid max-w-2xl gap-4 text-lg leading-relaxed text-dark-muted sm:text-xl">
+            {profile.status.map((line) => (
+              <p key={line}>{line}</p>
+            ))}
+          </div>
+          <div className="mt-9 flex flex-wrap gap-3">
+            <ButtonLink href={profile.cv} variant="light" arrow="out">
+              View CV
+            </ButtonLink>
+            {showContact && (
+              <ButtonLink href="/#contact" variant="dark">
+                Contact
+              </ButtonLink>
+            )}
+            <ButtonLink href={links.linkedin} variant="dark" arrow="out">
+              LinkedIn
+            </ButtonLink>
+            <ButtonLink href={links.github} variant="dark" arrow="out">
+              GitHub
+            </ButtonLink>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function Contact() {
+  const { eyebrow, title, intro } = headings.contact;
+  return (
+    <section
+      id="contact"
+      className="graph-paper graph-paper-dark on-dark relative isolate border-t border-dark-border bg-dark-surface py-24 text-dark-foreground lg:py-32"
+    >
+      <div data-reveal className="container-page">
+        <p className="eyebrow text-dark-muted">{eyebrow}</p>
+        <h2 className="heading-2 mt-4 lg:text-6xl">{title}</h2>
+        {intro && <p className="mt-6 max-w-2xl text-lg leading-[1.7] text-dark-muted">{intro}</p>}
+        <div className="mt-10">
+          <CopyEmail email={profile.email} />
+        </div>
+        <div className="mt-6 flex flex-wrap items-center gap-3">
+          <ButtonLink href={links.linkedin} variant="dark" arrow="out">
+            LinkedIn
+          </ButtonLink>
+          <ButtonLink href={links.github} variant="dark" arrow="out">
+            GitHub
+          </ButtonLink>
+          <ButtonLink href={profile.cv} variant="dark" arrow="out">
+            View CV
+          </ButtonLink>
+        </div>
+        <p className="mt-10 flex items-center gap-2 font-mono text-xs text-dark-muted">
+          <MapPin aria-hidden size={14} />
+          {profile.location}
+        </p>
+      </div>
+    </section>
+  );
+}
