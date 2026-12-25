@@ -3,7 +3,7 @@ import type { Profile } from "./types";
 export const profile: Profile = {
   name: "Simone Tursi",
   monogram: "ST",
-  eyebrow: "DTU · Università della Calabria",
+  eyebrow: "DTU · University of Melbourne · UPV · Università della Calabria",
   tagline: "Machine Learning, Data Analysis & BI",
   bio: [
     "Business Analytics student, starting the MSc at DTU (Honours Programme) in February 2027, after a B.S. in Computer Engineering at Università della Calabria (110/110 cum laude).",
