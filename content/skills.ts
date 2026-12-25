@@ -1,15 +1,16 @@
 import type { SkillGroup } from "./types";
 
 export const skillGroups: SkillGroup[] = [
-  { title: "Core", items: ["Python", "SQL", "Machine Learning", "PyTorch", "Power BI"] },
   {
     title: "Programming & Data",
-    items: ["Pandas", "NumPy", "Java", "Git", "GitHub", "Slurm / HPC", "Data cleaning", "Statistics"],
+    items: ["Python", "SQL", "Pandas", "NumPy", "Java", "Git", "GitHub", "Slurm / HPC", "Data cleaning", "Statistics"],
   },
   {
     title: "ML & AI",
     items: [
+      "Machine Learning",
       "Deep Learning",
+      "PyTorch",
       "NLP",
       "Scikit-learn",
       "Hugging Face",
@@ -20,6 +21,6 @@ export const skillGroups: SkillGroup[] = [
       "K-means",
     ],
   },
-  { title: "BI & Visualisation", items: ["Power Query", "DAX", "Dashboards", "Excel"] },
+  { title: "BI & Visualisation", items: ["Power BI", "Power Query", "DAX", "Dashboards", "Excel"] },
   { title: "Languages", items: ["Italian (native)", "English (C1)", "Spanish (B1)"], plain: true },
 ];
