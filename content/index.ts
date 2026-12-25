@@ -35,6 +35,7 @@ const newestFirst = <T extends { start: string }>(items: T[]) =>
 export const profile = check("profile.ts", profileSchema, rawProfile);
 export const skillGroups = check("skills.ts", z.array(skillGroupSchema), rawSkills);
 export const journey = check("journey.ts", journeySchema, rawJourney);
+journey.stops.forEach((stop) => stop.image && assertAsset("journey.ts", stop.image.src));
 export const education = newestFirst(check("background.ts", z.array(educationSchema), background.education));
 export const experience = newestFirst(check("background.ts", z.array(experienceSchema), background.experience));
 export const extras = check("background.ts", z.array(extraSchema), background.extras);
