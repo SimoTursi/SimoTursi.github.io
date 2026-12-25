@@ -2,10 +2,15 @@
 
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Children, useCallback, useEffect, useRef, useState } from "react";
+import { ui } from "@/content/ui";
+import type { Locale } from "@/lib/i18n";
 
 const SWIPE = 50;
 
-export function Carousel({ titles, children }: { titles: string[]; children: React.ReactNode }) {
+type CarouselProps = { locale: Locale; titles: string[]; children: React.ReactNode };
+
+export function Carousel({ locale, titles, children }: CarouselProps) {
+  const t = ui[locale];
   const [index, setIndex] = useState(0);
   const [direction, setDirection] = useState(1);
   const root = useRef<HTMLDivElement>(null);
@@ -60,7 +65,7 @@ export function Carousel({ titles, children }: { titles: string[]; children: Rea
       ref={root}
       role="group"
       aria-roledescription="carousel"
-      aria-label="Projects"
+      aria-label={t.projects}
       onTouchStart={(e) => (touch.current = { x: e.touches[0].clientX, y: e.touches[0].clientY })}
       onTouchEnd={(e) => {
         if (!touch.current || count < 2) return;
@@ -72,16 +77,16 @@ export function Carousel({ titles, children }: { titles: string[]; children: Rea
       {count > 1 && (
         <div className="carousel-ui mb-5 items-center justify-between gap-4">
           <p aria-live="polite" className="font-mono text-xs leading-relaxed text-muted">
-            Project {index + 1} of {count}: {titles[index]}
+            {t.projectCount(index + 1, count, titles[index])}
           </p>
           <div className="flex shrink-0 items-center gap-3">
-            <button type="button" aria-label="Previous project" className={button} onClick={() => move(-1)}>
+            <button type="button" aria-label={t.previousProject} className={button} onClick={() => move(-1)}>
               <ChevronLeft aria-hidden size={18} />
             </button>
             <span aria-hidden className="w-8 text-center font-mono text-xs tabular-nums">
               {index + 1}/{count}
             </span>
-            <button type="button" aria-label="Next project" className={button} onClick={() => move(1)}>
+            <button type="button" aria-label={t.nextProject} className={button} onClick={() => move(1)}>
               <ChevronRight aria-hidden size={18} />
             </button>
           </div>

@@ -9,11 +9,29 @@ All text and data live in `/content`. To add something, edit one entry there. Yo
 | Education, experience, extras | `content/background.ts` |
 | International journey, one entry per city | `content/journey.ts` |
 | Skills | `content/skills.ts` |
+| Buttons, menu and small labels | `content/ui.ts` |
 | The CV | replace `public/documents/Simone_Tursi_CV.pdf` (no phone number, same file name) |
 
 Check the result with `npm run dev`, then `npm run build`. If something is wrong, the build stops and names the file and the field.
 
 House style: no long dashes. Write "Aug to Nov 2026". The build checks this too.
+
+## Two languages
+
+English is at `/`, Italian at `/it/`. The EN / IT switch in the header opens the same page in the other language.
+
+Any text in `/content` can be written in two ways:
+
+```ts
+role: { en: "Personal project", it: "Progetto personale" },  // one text per language
+stack: ["Python", "SQL"],                                    // the same in both languages
+```
+
+A plain string is always accepted: it appears as it is on both sites, so you can add the Italian later. The examples below use plain strings to stay short.
+
+In Italian texts write numbers the Italian way: `0,78` and `1.054`. Charts and tables convert their numbers on their own.
+
+The CV, the pictures of the projects and the link preview image are the same in both languages.
 
 ## Add a project
 

@@ -1,16 +1,18 @@
-import { journey, profile } from "@/content";
+import { getContent } from "@/content";
+import type { Locale } from "@/lib/i18n";
 import { Metrics } from "./metrics";
 import { Chip, SectionHeading } from "./ui";
 
 /** The international path: one row per city, joined by a line. */
-export function JourneySection() {
+export function JourneySection({ locale }: { locale: Locale }) {
+  const { journey, profile } = getContent(locale);
   return (
     <section id="international" className="border-t border-border bg-surface py-20 lg:py-28">
       <div className="container-page">
         <SectionHeading {...profile.headings.journey} />
         {journey.metrics && (
           <div className="mt-10">
-            <Metrics items={journey.metrics} />
+            <Metrics locale={locale} items={journey.metrics} />
           </div>
         )}
         <ol className="mt-14">

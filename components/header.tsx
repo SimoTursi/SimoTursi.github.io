@@ -4,13 +4,52 @@ import { FileText, Menu, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import { ui } from "@/content/ui";
+import { basePath, type Locale, localePath, locales } from "@/lib/i18n";
 import { Logo } from "./logo";
 
-type HeaderProps = { name: string; cv: string; links: { id: string; label: string }[] };
+type HeaderProps = {
+  locale: Locale;
+  name: string;
+  cv: string;
+  links: { id: string; label: string }[];
+  languageSwitch: boolean;
+};
 
-export function Header({ name, cv, links }: HeaderProps) {
+const languageNames = { en: "English", it: "Italiano" };
+
+/** Links to this same page in each language. `hash` keeps the reader in the same section. */
+function LanguageSwitch({ locale, path, hash }: { locale: Locale; path: string; hash: string }) {
+  return (
+    <ul aria-label={ui[locale].language} className="flex h-10 overflow-hidden rounded border border-border font-mono text-xs">
+      {locales.map((option) => {
+        const current = option === locale;
+        return (
+          <li key={option} className="flex">
+            <a
+              href={localePath(option, path) + hash}
+              lang={option}
+              hrefLang={option}
+              aria-label={languageNames[option]}
+              aria-current={current ? "true" : undefined}
+              className={`grid w-9 place-items-center uppercase transition-colors focus-visible:-outline-offset-2 ${
+                current ? "bg-accent text-white focus-visible:outline-white" : "text-muted hover:bg-surface hover:text-foreground"
+              }`}
+            >
+              {option}
+            </a>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
+export function Header({ locale, name, cv, links, languageSwitch }: HeaderProps) {
   const pathname = usePathname();
-  const isHome = pathname === "/";
+  const path = basePath(pathname);
+  const isHome = path === "/";
+  const t = ui[locale];
   const [scrolled, setScrolled] = useState(false);
   const [active, setActive] = useState("about");
   const [open, setOpen] = useState(false);
@@ -54,7 +93,7 @@ export function Header({ name, cv, links }: HeaderProps) {
     >
       <FileText aria-hidden size={14} />
       CV
-      <span className="sr-only">(PDF, opens in a new tab)</span>
+      <span className="sr-only">{t.pdfNewTab}</span>
     </a>
   );
 
@@ -65,48 +104,53 @@ export function Header({ name, cv, links }: HeaderProps) {
       }`}
     >
       <div className="container-page flex h-16 items-center justify-between">
-        <Link href="/#about" className="flex items-center gap-2.5 text-sm font-semibold" onClick={() => setOpen(false)}>
+        <Link href={localePath(locale, "/#about")} className="flex items-center gap-2.5 text-sm font-semibold" onClick={() => setOpen(false)}>
           <Logo className="size-9" />
           {name}
         </Link>
 
-        <nav aria-label="Main" className="hidden items-center gap-7 md:flex">
-          {links.map(({ id, label }) => {
-            const current = isHome && active === id;
-            return (
-              <Link
-                key={id}
-                href={`/#${id}`}
-                aria-current={current ? "location" : undefined}
-                className={`border-b py-2 text-sm transition-colors hover:text-foreground ${
-                  current ? "border-accent text-foreground" : "border-transparent text-muted"
-                }`}
-              >
-                {label}
-              </Link>
-            );
-          })}
-          {cvButton}
-        </nav>
+        <div className="flex items-center gap-3">
+          <nav aria-label={t.mainNav} className="hidden items-center gap-5 md:flex lg:gap-7">
+            {links.map(({ id, label }) => {
+              const current = isHome && active === id;
+              return (
+                <Link
+                  key={id}
+                  href={localePath(locale, `/#${id}`)}
+                  aria-current={current ? "location" : undefined}
+                  className={`border-b py-2 text-sm transition-colors hover:text-foreground ${
+                    current ? "border-accent text-foreground" : "border-transparent text-muted"
+                  }`}
+                >
+                  {label}
+                </Link>
+              );
+            })}
+            {cvButton}
+          </nav>
+          {languageSwitch && (
+            <LanguageSwitch locale={locale} path={path} hash={isHome && active !== "about" ? `#${active}` : ""} />
+          )}
 
-        <button
-          type="button"
-          className="grid size-10 place-items-center rounded border border-border md:hidden"
-          aria-expanded={open}
-          aria-controls="mobile-menu"
-          aria-label={open ? "Close menu" : "Open menu"}
-          onClick={() => setOpen(!open)}
-        >
-          {open ? <X aria-hidden size={18} /> : <Menu aria-hidden size={18} />}
-        </button>
+          <button
+            type="button"
+            className="grid size-10 place-items-center rounded border border-border md:hidden"
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+            aria-label={open ? t.closeMenu : t.openMenu}
+            onClick={() => setOpen(!open)}
+          >
+            {open ? <X aria-hidden size={18} /> : <Menu aria-hidden size={18} />}
+          </button>
+        </div>
       </div>
 
       {open && (
-        <nav id="mobile-menu" aria-label="Main" className="container-page border-t border-border pb-5 pt-2 md:hidden">
+        <nav id="mobile-menu" aria-label={t.mainNav} className="container-page border-t border-border pb-5 pt-2 md:hidden">
           {links.map(({ id, label }) => (
             <Link
               key={id}
-              href={`/#${id}`}
+              href={localePath(locale, `/#${id}`)}
               onClick={() => setOpen(false)}
               className="block border-b border-border py-3 text-[15px]"
             >

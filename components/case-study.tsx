@@ -1,42 +1,35 @@
 import { ArrowLeft } from "lucide-react";
-import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Chart } from "@/components/chart";
-import { Metrics } from "@/components/metrics";
-import { Pipeline } from "@/components/pipeline";
-import { ProjectImage } from "@/components/project-visual";
-import { ResultsTable } from "@/components/results-table";
-import { RevealObserver } from "@/components/reveal";
-import { Badge, BulletList, ButtonLink, Title } from "@/components/ui";
-import { profile, projects } from "@/content";
+import { getContent } from "@/content";
 import type { Project } from "@/content/types";
-
-export const dynamicParams = false;
-
-export function generateStaticParams() {
-  return projects.map(({ slug }) => ({ slug }));
-}
+import { ui } from "@/content/ui";
+import { type Locale, localePath } from "@/lib/i18n";
+import { pageMetadata } from "@/lib/metadata";
+import { Chart } from "./chart";
+import { Metrics } from "./metrics";
+import { Pipeline } from "./pipeline";
+import { ProjectImage } from "./project-visual";
+import { ResultsTable } from "./results-table";
+import { RevealObserver } from "./reveal";
+import { Badge, BulletList, ButtonLink, Title } from "./ui";
 
 type Props = { params: Promise<{ slug: string }> };
 
-const findProject = async (params: Props["params"]) => {
+const findProject = async (locale: Locale, params: Props["params"]) => {
   const { slug } = await params;
-  return projects.find((p) => p.slug === slug) ?? notFound();
+  return getContent(locale).projects.find((p) => p.slug === slug) ?? notFound();
 };
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { slug, title, summary } = await findProject(params);
-  const url = `/projects/${slug}/`;
-  const images = [profile.seo.image];
-  return {
-    title,
-    description: summary,
-    alternates: { canonical: url },
-    openGraph: { type: "article", url, siteName: profile.name, title, description: summary, images },
-    twitter: { card: "summary_large_image", title, description: summary, images },
-  };
-}
+/** What a route needs to show the case studies in one language. */
+export const caseStudyRoute = (locale: Locale) => ({
+  generateStaticParams: () => getContent(locale).projects.map(({ slug }) => ({ slug })),
+  generateMetadata: async ({ params }: Props) => {
+    const { slug, title, summary } = await findProject(locale, params);
+    return pageMetadata(locale, { path: `/projects/${slug}/`, type: "article", title, description: summary });
+  },
+  Page: async ({ params }: Props) => <CaseStudy locale={locale} project={await findProject(locale, params)} />,
+});
 
 function Block({ title, children }: { title: string; children: React.ReactNode }) {
   return (
@@ -49,19 +42,20 @@ function Block({ title, children }: { title: string; children: React.ReactNode }
 
 type Images = NonNullable<Project["images"]>;
 
-function Figures({ images }: { images: Images }) {
+function Figures({ locale, images }: { locale: Locale; images: Images }) {
   if (images.length === 0) return null;
   return (
     <div className="mt-10 grid gap-10">
       {images.map((image) => (
-        <ProjectImage key={image.src} image={image} />
+        <ProjectImage locale={locale} key={image.src} image={image} />
       ))}
     </div>
   );
 }
 
-export default async function CaseStudy({ params }: Props) {
-  const project = await findProject(params);
+function CaseStudy({ locale, project }: { locale: Locale; project: Project }) {
+  const { projects } = getContent(locale);
+  const t = ui[locale];
   const { charts, results, learned, findings, table, limits, repo, demoUrl } = project;
   const imagesIn = (section: Images[number]["section"]) => project.images?.filter((i) => i.section === section) ?? [];
   const next = projects[(projects.indexOf(project) + 1) % projects.length];
@@ -69,9 +63,9 @@ export default async function CaseStudy({ params }: Props) {
   return (
     <article>
       <header className="container-page pb-14 pt-10 lg:pb-20 lg:pt-14">
-        <Link href="/#projects" className="group inline-flex items-center gap-2 py-2 text-sm text-muted hover:text-foreground">
+        <Link href={localePath(locale, "/#projects")} className="group inline-flex items-center gap-2 py-2 text-sm text-muted hover:text-foreground">
           <ArrowLeft aria-hidden size={15} className="transition-transform group-hover:-translate-x-0.5" />
-          Back to projects
+          {t.backToProjects}
         </Link>
         <p className="eyebrow mt-10 text-accent">{project.tags.join(" · ")}</p>
         <h1 className="mt-4 max-w-4xl text-balance text-[clamp(2.1rem,1.5rem+2.8vw,3.75rem)] font-semibold leading-[1.05] tracking-[-0.03em]">
@@ -85,9 +79,9 @@ export default async function CaseStudy({ params }: Props) {
         <p className="mt-6 max-w-3xl text-lg leading-[1.7] text-muted">{project.summary}</p>
         <dl className="mt-10 flex flex-wrap gap-x-14 gap-y-5 text-sm">
           {[
-            ["Role", project.role],
-            ["Date", project.date],
-            ["Stack", project.stack.join(", ")],
+            [t.role, project.role],
+            [t.date, project.date],
+            [t.stack, project.stack.join(", ")],
           ].map(([term, value]) => (
             <div key={term}>
               <dt className="font-mono text-xs text-muted">{term}</dt>
@@ -101,20 +95,20 @@ export default async function CaseStudy({ params }: Props) {
         <div className="container-page pb-10 pt-14">
           {project.metrics && (
             <div className="mb-14">
-              <Metrics items={project.metrics} />
+              <Metrics locale={locale} items={project.metrics} />
             </div>
           )}
 
-          <Block title="Problem">
+          <Block title={t.problem}>
             <div className="grid max-w-3xl gap-4 leading-[1.75] text-muted">
               {project.problem.map((p) => (
                 <p key={p}>{p}</p>
               ))}
             </div>
-            <Figures images={imagesIn("problem")} />
+            <Figures locale={locale} images={imagesIn("problem")} />
           </Block>
 
-          <Block title="Approach">
+          <Block title={t.approach}>
             {project.pipeline && (
               <div className="mb-10">
                 <Pipeline steps={project.pipeline} />
@@ -123,11 +117,11 @@ export default async function CaseStudy({ params }: Props) {
             <div className="max-w-3xl">
               <BulletList items={project.approach} muted />
             </div>
-            <Figures images={imagesIn("approach")} />
+            <Figures locale={locale} images={imagesIn("approach")} />
           </Block>
 
           {(results || findings || charts || table || imagesIn("results").length > 0) && (
-            <Block title="Results">
+            <Block title={t.results}>
               {results && (
                 <div className="max-w-3xl">
                   <BulletList items={results} muted />
@@ -149,21 +143,21 @@ export default async function CaseStudy({ params }: Props) {
               {charts && (
                 <div className={`mt-10 grid items-start gap-6 ${charts.length > 1 ? "xl:grid-cols-2" : "max-w-xl"}`}>
                   {charts.map((chart) => (
-                    <Chart key={chart.title} chart={chart} />
+                    <Chart locale={locale} key={chart.title} chart={chart} />
                   ))}
                 </div>
               )}
               {table && (
                 <div className="mt-10">
-                  <ResultsTable table={table} />
+                  <ResultsTable locale={locale} table={table} />
                 </div>
               )}
-              <Figures images={imagesIn("results")} />
+              <Figures locale={locale} images={imagesIn("results")} />
             </Block>
           )}
 
           {limits && (
-            <Block title="Limits and next steps">
+            <Block title={t.limits}>
               <div className="max-w-3xl">
                 <BulletList items={limits} muted />
               </div>
@@ -171,7 +165,7 @@ export default async function CaseStudy({ params }: Props) {
           )}
 
           {learned && (
-            <Block title="What I learned">
+            <Block title={t.learned}>
               <div className="max-w-3xl">
                 <BulletList items={learned} muted />
               </div>
@@ -179,16 +173,16 @@ export default async function CaseStudy({ params }: Props) {
           )}
 
           {(repo || demoUrl) && (
-            <Block title="Links">
+            <Block title={t.links}>
               <div className="flex flex-wrap gap-3">
                 {repo && (
-                  <ButtonLink href={repo} variant="primary" arrow="out">
-                    Code on GitHub
+                  <ButtonLink locale={locale} href={repo} variant="primary" arrow="out">
+                    {t.codeOnGithub}
                   </ButtonLink>
                 )}
                 {demoUrl && (
-                  <ButtonLink href={demoUrl} arrow="out">
-                    Live demo
+                  <ButtonLink locale={locale} href={demoUrl} arrow="out">
+                    {t.liveDemo}
                   </ButtonLink>
                 )}
               </div>
@@ -198,9 +192,9 @@ export default async function CaseStudy({ params }: Props) {
       </div>
 
       {next !== project && (
-        <nav aria-label="More projects" className="border-t border-border">
-          <Link href={`/projects/${next.slug}/`} className="container-page group block py-12">
-            <span className="eyebrow text-muted">Next project</span>
+        <nav aria-label={t.moreProjects} className="border-t border-border">
+          <Link href={localePath(locale, `/projects/${next.slug}/`)} className="container-page group block py-12">
+            <span className="eyebrow text-muted">{t.nextProject}</span>
             <span className="mt-2 block text-2xl font-semibold tracking-[-0.02em] group-hover:underline">{next.title}</span>
           </Link>
         </nav>

@@ -1,19 +1,20 @@
+import type { Localised } from "@/lib/i18n";
 import type { Profile } from "./types";
 
-export const profile: Profile = {
+export const profile: Localised<Profile> = {
   name: "Simone Tursi",
   eyebrow: "DTU · University of Melbourne · UPV · Università della Calabria",
-  tagline: "Machine Learning, Data Science, AI & Operations Research for business",
+  tagline: { en: "Machine Learning, Data Science, AI & Operations Research for business", it: "Machine learning, data science, AI e ricerca operativa per il business" },
   bio: [
-    "Business Analytics student, starting the MSc at DTU (Honours Programme) in February 2027, after a B.S. in Computer Engineering at Università della Calabria (110/110 cum laude).",
-    "My goal is to become a data scientist: using machine learning and optimisation to choose the best business decision.",
+    { en: "Business Analytics student, starting the MSc at DTU (Honours Programme) in February 2027, after a B.S. in Computer Engineering at Università della Calabria (110/110 cum laude).", it: "Studente di Business Analytics: a febbraio 2027 inizio la magistrale alla DTU (Honours Programme), dopo la laurea triennale in Ingegneria Informatica all’Università della Calabria (110/110 e lode)." },
+    { en: "My goal is to become a data scientist: using machine learning and optimisation to choose the best business decision.", it: "Il mio obiettivo è diventare data scientist: usare machine learning e ottimizzazione per scegliere la migliore decisione di business." },
   ],
   availability:
-    "Open to work: part-time job from February 2027.",
-  location: "Copenhagen, Denmark, from February 2027",
+    { en: "Open to work: part-time job from February 2027.", it: "Disponibile per un lavoro part-time da febbraio 2027." },
+  location: { en: "Copenhagen, Denmark", it: "Copenaghen, Danimarca" },
   photo: {
     src: "/images/simone.jpg",
-    alt: "Portrait of Simone Tursi",
+    alt: { en: "Portrait of Simone Tursi", it: "Ritratto di Simone Tursi" },
     width: 1000,
     height: 1235,
   },
@@ -25,9 +26,9 @@ export const profile: Profile = {
   },
   seo: {
     url: "https://simotursi.github.io",
-    title: "Simone Tursi | Machine Learning, Data Science & AI for business",
+    title: { en: "Simone Tursi | Machine Learning, Data Science & AI for business", it: "Simone Tursi | Machine learning, data science e AI per il business" },
     description:
-      "Portfolio of Simone Tursi, Business Analytics student at DTU from February 2027. Machine learning, data science and optimisation for business, with data analysis in Excel, SQL, Python and Power BI.",
+      { en: "Portfolio of Simone Tursi, Business Analytics student at DTU from February 2027. Machine learning, data science and optimisation for business, with data analysis in Excel, SQL, Python and Power BI.", it: "Portfolio di Simone Tursi, studente di Business Analytics alla DTU da febbraio 2027. Machine learning, data science e ottimizzazione per il business, con analisi dei dati in Excel, SQL, Python e Power BI." },
     image: "/images/og.png",
   },
   show: {
@@ -42,63 +43,63 @@ export const profile: Profile = {
   },
   headings: {
     focus: {
-      eyebrow: "Areas of focus",
-      title: "Models that lead to a business decision.",
+      eyebrow: { en: "Areas of focus", it: "Aree di interesse" },
+      title: { en: "Models that lead to a business decision.", it: "Modelli che portano a una decisione di business." },
       intro:
-        "I start from the decision to be made, test every model against a simpler alternative, and present the result so that someone can act on it.",
+        { en: "I start from the decision to be made, test every model against a simpler alternative, and present the result so that someone can act on it.", it: "Parto dalla decisione da prendere, confronto ogni modello con un’alternativa più semplice e presento il risultato in modo che qualcuno possa agire." },
     },
     projects: {
-      eyebrow: "Projects",
-      title: "Selected projects",
-      intro: "One project at a time: use the buttons, the left and right arrow keys, or a swipe.",
+      eyebrow: { en: "Projects", it: "Progetti" },
+      title: { en: "Selected projects", it: "Progetti selezionati" },
+      intro: { en: "One project at a time: use the buttons, the left and right arrow keys, or a swipe.", it: "Un progetto alla volta: usa i pulsanti, le frecce destra e sinistra della tastiera o scorri con il dito." },
     },
     journey: {
-      eyebrow: "International experience",
-      title: "Every place shaped who I am today.",
+      eyebrow: { en: "International experience", it: "Esperienza internazionale" },
+      title: { en: "Every place shaped who I am today.", it: "Ogni luogo ha contribuito a chi sono oggi." },
       intro:
-        "Italy, Portugal, Spain, Australia and, from February 2027, Denmark. I keep choosing to study and work abroad, because each place teaches me something I bring to the next team.",
+        { en: "Italy, Portugal, Spain, Australia and soon Denmark. I keep choosing to study and work abroad, because each place teaches me something I bring to the next team.", it: "Italia, Portogallo, Spagna, Australia e presto Danimarca. Continuo a scegliere di studiare e lavorare all’estero, perché ogni luogo mi insegna qualcosa che porto nel team successivo." },
     },
     background: {
-      eyebrow: "Background",
-      title: "Education and experience",
-      intro: "Studies in Italy and Spain, traineeships in Portugal and Australia, and a master’s in Denmark from February 2027.",
+      eyebrow: { en: "Background", it: "Percorso" },
+      title: { en: "Education and experience", it: "Formazione ed esperienza" },
+      intro: { en: "Studies in Italy and Spain, traineeships in Portugal and Australia, and a master’s in Denmark from February 2027.", it: "Studi in Italia e Spagna, tirocini in Portogallo e Australia e, da febbraio 2027, una magistrale in Danimarca." },
     },
     skills: {
-      eyebrow: "Capabilities",
-      title: "Technical breadth",
-      intro: "The tools and methods I have used in my studies, research and projects.",
+      eyebrow: { en: "Capabilities", it: "Strumenti e metodi" },
+      title: { en: "Technical breadth", it: "Competenze tecniche" },
+      intro: { en: "The tools and methods I have used in my studies, research and projects.", it: "Gli strumenti e i metodi che ho usato negli studi, nella ricerca e nei progetti." },
     },
-    status: { eyebrow: "Status", title: "Currently" },
+    status: { eyebrow: { en: "Status", it: "Stato" }, title: { en: "Currently", it: "In questo momento" } },
     contact: {
-      eyebrow: "Contact",
-      title: "Let’s talk about data.",
+      eyebrow: { en: "Contact", it: "Contatti" },
+      title: { en: "Let’s talk about data.", it: "Parliamo di dati." },
       intro:
-        "If you have a student position in data science or data analysis, or a question about one of my projects, I would be glad to hear from you.",
+        { en: "If you have a student position in data science or data analysis, or a question about one of my projects, I would be glad to hear from you.", it: "Se hai una posizione per studenti in data science o analisi dei dati, o una domanda su uno dei miei progetti, scrivimi: mi farà piacere risponderti." },
     },
   },
   focusAreas: [
     {
-      title: "Machine Learning & AI",
+      title: { en: "Machine Learning & AI", it: "Machine learning e AI" },
       description:
-        "Transformers, graph neural networks and LLMs, used where they beat a simpler model and are worth their cost.",
+        { en: "Transformers, graph neural networks and LLMs, used where they beat a simpler model and are worth their cost.", it: "Transformer, reti neurali su grafi e LLM, usati dove battono un modello più semplice e valgono il loro costo." },
     },
     {
-      title: "Data Science",
+      title: { en: "Data Science", it: "Data science" },
       description:
-        "Customer segmentation and churn prediction on real transactions, validated over time and measured in expected value.",
+        { en: "Customer segmentation and churn prediction on real transactions, validated over time and measured in expected value.", it: "Segmentazione dei clienti e previsione dell’abbandono su transazioni reali, con validazione nel tempo e risultati misurati in valore atteso." },
     },
     {
-      title: "Operations Research",
+      title: { en: "Operations Research", it: "Ricerca operativa" },
       description:
-        "Optimisation and probability methods, studied in Italy and Spain, to choose the best use of limited resources.",
+        { en: "Optimisation and probability methods, studied in Italy and Spain, to choose the best use of limited resources.", it: "Metodi di ottimizzazione e probabilità, studiati in Italia e Spagna, per usare al meglio risorse limitate." },
     },
     {
-      title: "Data Analysis & Visualisation",
-      description: "Excel, SQL and Python to describe what the data says, and Power BI dashboards that make it clear to the people who decide.",
+      title: { en: "Data Analysis & Visualisation", it: "Analisi e visualizzazione dei dati" },
+      description: { en: "Excel, SQL and Python to describe what the data says, and Power BI dashboards that make it clear to the people who decide.", it: "Excel, SQL e Python per descrivere cosa dicono i dati, e dashboard Power BI che lo rendono chiaro a chi decide." },
     },
   ],
   status: [
-    "Moving to Copenhagen to start the MSc in Business Analytics at DTU in February 2027.",
-    "Open to work: part-time job from February 2027.",
+    { en: "Moving to Copenhagen to start the MSc in Business Analytics at DTU in February 2027.", it: "Mi trasferisco a Copenaghen per iniziare la magistrale in Business Analytics alla DTU a febbraio 2027." },
+    { en: "Open to work: part-time job from February 2027.", it: "Disponibile per un lavoro part-time da febbraio 2027." },
   ],
 };

@@ -2,8 +2,11 @@
 
 import { Check, Copy, Mail } from "lucide-react";
 import { useEffect, useState } from "react";
+import { ui } from "@/content/ui";
+import type { Locale } from "@/lib/i18n";
 
-export function CopyEmail({ email }: { email: string }) {
+export function CopyEmail({ locale, email }: { locale: Locale; email: string }) {
+  const t = ui[locale];
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
@@ -36,8 +39,8 @@ export function CopyEmail({ email }: { email: string }) {
         className="flex h-11 w-full items-center justify-center gap-2 border-t border-dark-border px-4 text-sm font-medium transition-colors hover:bg-dark-border sm:w-28 sm:border-l sm:border-t-0"
       >
         {copied ? <Check aria-hidden size={15} /> : <Copy aria-hidden size={15} />}
-        <span aria-live="polite">{copied ? "Copied" : "Copy"}</span>
-        <span className="sr-only"> email address</span>
+        <span aria-live="polite">{copied ? t.copied : t.copy}</span>
+        <span className="sr-only"> {t.emailAddress}</span>
       </button>
     </div>
   );

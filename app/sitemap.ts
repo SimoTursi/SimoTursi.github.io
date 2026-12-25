@@ -1,9 +1,15 @@
 import type { MetadataRoute } from "next";
-import { profile, projects } from "@/content";
+import { getContent } from "@/content";
+import { locales } from "@/lib/i18n";
+import { languages } from "@/lib/metadata";
 
 export const dynamic = "force-static";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const { url } = profile.seo;
-  return [{ url: `${url}/` }, ...projects.map(({ slug }) => ({ url: `${url}/projects/${slug}/` }))];
+  const { profile, projects } = getContent("en");
+  const paths = ["/", ...projects.map(({ slug }) => `/projects/${slug}/`)];
+  return paths.flatMap((path) => {
+    const alternates = { languages: languages(path, profile.seo.url) };
+    return locales.map((locale) => ({ url: alternates.languages[locale], alternates }));
+  });
 }

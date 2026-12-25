@@ -1,35 +1,37 @@
 import type { Chart as ChartData } from "@/content/types";
+import { ui } from "@/content/ui";
+import { formatNumber, type Locale } from "@/lib/i18n";
 
 type Bar = { from: number; to: number; label: string; color: string };
 
-function rowsOf(chart: ChartData): { label: string; bars: Bar[] }[] {
+function rowsOf(chart: ChartData, locale: Locale): { label: string; bars: Bar[] }[] {
+  const format = (n: number) => formatNumber(n, locale, chart.decimals);
   if (chart.kind === "paired") {
     return chart.rows.map(({ label, values }) => ({
       label,
       bars: values.map((value, i) => ({
         from: 0,
         to: value,
-        label: value.toFixed(chart.decimals) + chart.unit,
+        label: format(value) + chart.unit,
         color: i === 0 ? "bg-accent-soft" : "bg-accent",
       })),
     }));
   }
   return chart.rows.map((row) => {
     const color = row.highlight ? "bg-accent" : "bg-accent-soft";
-    const format = (n: number) => n.toFixed(chart.decimals);
     return {
       label: row.label,
       bars: [
         "value" in row
           ? { from: 0, to: row.value, label: format(row.value), color }
-          : { from: row.from, to: row.to, label: `${format(row.from)} to ${format(row.to)}`, color },
+          : { from: row.from, to: row.to, label: ui[locale].range(format(row.from), format(row.to)), color },
       ],
     };
   });
 }
 
 /** Horizontal bar chart in plain HTML. Every value is printed, so nothing depends on colour or hover. */
-export function Chart({ chart }: { chart: ChartData }) {
+export function Chart({ locale, chart }: { locale: Locale; chart: ChartData }) {
   const percent = (n: number) => `${(n / chart.max) * 100}%`;
 
   return (
@@ -52,7 +54,7 @@ export function Chart({ chart }: { chart: ChartData }) {
           ))}
         </div>
         <ul className="relative grid gap-4 py-1">
-          {rowsOf(chart).map((row) => (
+          {rowsOf(chart, locale).map((row) => (
             <li key={row.label}>
               <p className="mb-1.5 text-[13px] leading-5">
                 <span className="bg-surface pr-1.5">{row.label}</span>
@@ -100,7 +102,7 @@ export function Chart({ chart }: { chart: ChartData }) {
             className={`absolute ${i === 0 ? "" : tick === chart.max ? "-translate-x-full" : "-translate-x-1/2"}`}
             style={{ left: percent(tick) }}
           >
-            {tick}
+            {formatNumber(tick, locale)}
           </span>
         ))}
       </div>

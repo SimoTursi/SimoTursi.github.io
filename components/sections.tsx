@@ -1,8 +1,10 @@
 import { MapPin, Plus } from "lucide-react";
 import Image from "next/image";
-import { education, experience, extras, profile, projects, skillGroups } from "@/content";
+import { getContent } from "@/content";
 import type { Course, Project } from "@/content/types";
+import { ui } from "@/content/ui";
 import { buildStarMap, toStars } from "@/lib/constellation";
+import type { Locale } from "@/lib/i18n";
 import { Carousel } from "./carousel";
 import { Chart } from "./chart";
 import { Constellation } from "./constellation";
@@ -12,7 +14,6 @@ import { ProjectCard } from "./project-card";
 import { ProjectVisual } from "./project-visual";
 import { Badge, BulletList, ButtonLink, Chip, SectionHeading, Title } from "./ui";
 
-const { headings, links } = profile;
 const stagger = (i: number) => ({ "--i": i }) as React.CSSProperties;
 
 function Section({ id, white, children }: { id: string; white?: boolean; children: React.ReactNode }) {
@@ -23,8 +24,10 @@ function Section({ id, white, children }: { id: string; white?: boolean; childre
   );
 }
 
-export function Hero({ showProjects, showContact }: { showProjects: boolean; showContact: boolean }) {
+export function Hero({ locale, showProjects, showContact }: { locale: Locale; showProjects: boolean; showContact: boolean }) {
+  const { profile } = getContent(locale);
   const { photo } = profile;
+  const t = ui[locale];
   return (
     <section id="about" className="graph-paper relative isolate overflow-hidden pb-16 pt-12 sm:pt-16 lg:pb-24 lg:pt-24">
       <div className="container-page grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_24rem] lg:gap-20">
@@ -44,14 +47,14 @@ export function Hero({ showProjects, showContact }: { showProjects: boolean; sho
           )}
           <div className="mt-8 flex flex-wrap gap-3">
             {showProjects && (
-              <ButtonLink href="/#projects" variant="primary" arrow="right">
-                Explore my work
+              <ButtonLink locale={locale} href="/#projects" variant="primary" arrow="right">
+                {t.exploreWork}
               </ButtonLink>
             )}
-            <ButtonLink href={profile.cv} arrow="out">
-              View CV
+            <ButtonLink locale={locale} href={profile.cv} arrow="out">
+              {t.viewCv}
             </ButtonLink>
-            {showContact && <ButtonLink href="/#contact">Contact</ButtonLink>}
+            {showContact && <ButtonLink locale={locale} href="/#contact">{t.contact}</ButtonLink>}
           </div>
           <p className="mt-9 font-mono text-xs text-muted">{profile.location}</p>
         </div>
@@ -69,10 +72,11 @@ export function Hero({ showProjects, showContact }: { showProjects: boolean; sho
   );
 }
 
-export function Focus() {
+export function Focus({ locale }: { locale: Locale }) {
+  const { profile } = getContent(locale);
   return (
     <Section id="focus">
-      <SectionHeading {...headings.focus} />
+      <SectionHeading {...profile.headings.focus} />
       <ul className="mt-14 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
         {profile.focusAreas.map((area, i) => (
           <li key={area.title} data-reveal style={stagger(i)} className="border-l border-border pl-6">
@@ -85,48 +89,51 @@ export function Focus() {
   );
 }
 
-export function Featured({ project }: { project: Project }) {
+export function Featured({ locale, project }: { locale: Locale; project: Project }) {
+  const t = ui[locale];
   const chart = project.charts?.[0];
   return (
     <Section id="featured" white>
       <div data-reveal className="max-w-3xl">
-        <p className="eyebrow text-accent">Featured project</p>
+        <p className="eyebrow text-accent">{t.featuredProject}</p>
         <h2 className="heading-2 mb-5 mt-4"><Title>{project.title}</Title></h2>
         {project.badge && <Badge>{project.badge}</Badge>}
         <p className="mt-5 text-lg leading-[1.7] text-muted">{project.summary}</p>
       </div>
       {project.metrics && (
         <div className="mt-10">
-          <Metrics items={project.metrics} />
+          <Metrics locale={locale} items={project.metrics} />
         </div>
       )}
       <div className="mt-12 grid gap-12 lg:grid-cols-2 lg:gap-16">
         <div>
           {project.scope && (
             <div data-reveal className="mb-10">
-              <h3 className="eyebrow mb-4 text-muted">Project scope</h3>
+              <h3 className="eyebrow mb-4 text-muted">{t.projectScope}</h3>
               <BulletList items={project.scope} columns />
             </div>
           )}
           {project.contributions && (
             <div data-reveal className="mb-10">
-              <h3 className="eyebrow mb-4 text-muted">My contributions</h3>
+              <h3 className="eyebrow mb-4 text-muted">{t.contributions}</h3>
               <BulletList items={project.contributions} muted />
             </div>
           )}
-          <ButtonLink href={`/projects/${project.slug}/`} variant="primary" arrow="right">
-            Read case study
+          <ButtonLink locale={locale} href={`/projects/${project.slug}/`} variant="primary" arrow="right">
+            {t.readCaseStudy}
           </ButtonLink>
         </div>
         <div>
-          {chart ? <Chart chart={chart} /> : <ProjectVisual project={project} />}
+          {chart ? <Chart locale={locale} chart={chart} /> : <ProjectVisual locale={locale} project={project} />}
         </div>
       </div>
     </Section>
   );
 }
 
-export function Projects() {
+export function Projects({ locale }: { locale: Locale }) {
+  const { profile, projects } = getContent(locale);
+  const { headings } = profile;
   return (
     <Section id="projects">
       <SectionHeading {...headings.projects} intro={undefined} />
@@ -134,9 +141,9 @@ export function Projects() {
         <p className="carousel-ui mt-4 text-muted">{headings.projects.intro}</p>
       )}
       <div className="mt-10">
-        <Carousel titles={projects.map((p) => p.title)}>
+        <Carousel locale={locale} titles={projects.map((p) => p.title)}>
           {projects.map((project, i) => (
-            <ProjectCard key={project.slug} project={project} number={i + 1} />
+            <ProjectCard locale={locale} key={project.slug} project={project} number={i + 1} />
           ))}
         </Carousel>
       </div>
@@ -176,15 +183,17 @@ function CourseList({ courses }: { courses: Course[] }) {
   );
 }
 
-export function Background() {
+export function Background({ locale }: { locale: Locale }) {
+  const { education, experience, extras, profile } = getContent(locale);
+  const t = ui[locale];
   const columnTitle = "mb-6 text-sm font-semibold uppercase tracking-wide";
   return (
     <Section id="background">
-      <SectionHeading {...headings.background} />
+      <SectionHeading {...profile.headings.background} />
       <div className="mt-14 grid gap-14 lg:grid-cols-2 lg:gap-16">
         {education.length > 0 && (
           <div>
-            <h3 className={columnTitle}>Education</h3>
+            <h3 className={columnTitle}>{t.education}</h3>
             <ul>
               {education.map((item) => (
                 <TimelineEntry
@@ -202,14 +211,14 @@ export function Background() {
                   )}
                   {item.coursework && (
                     <>
-                      <h5 className="eyebrow mb-1 mt-6 text-muted">Selected coursework</h5>
+                      <h5 className="eyebrow mb-1 mt-6 text-muted">{t.coursework}</h5>
                       <CourseList courses={item.coursework} />
                       {item.moreCoursework && (
                         <details className="group mt-5">
                           <summary className="inline-flex h-10 cursor-pointer list-none items-center gap-2 rounded border border-border px-4 text-sm font-medium transition-colors hover:border-accent-soft hover:bg-surface [&::-webkit-details-marker]:hidden">
                             <Plus aria-hidden size={14} className="transition-transform group-open:rotate-45" />
-                            <span className="group-open:hidden">See all coursework</span>
-                            <span className="hidden group-open:inline">Show fewer courses</span>
+                            <span className="group-open:hidden">{t.allCoursework}</span>
+                            <span className="hidden group-open:inline">{t.fewerCourses}</span>
                           </summary>
                           <div className="mt-3">
                             <CourseList courses={item.moreCoursework} />
@@ -227,7 +236,7 @@ export function Background() {
         <div>
           {experience.length > 0 && (
             <>
-              <h3 className={columnTitle}>Experience</h3>
+              <h3 className={columnTitle}>{t.experience}</h3>
               <ul>
                 {experience.map((item) => (
                   <TimelineEntry
@@ -246,7 +255,7 @@ export function Background() {
           )}
           {extras.length > 0 && (
             <div className="mt-8">
-              <h3 className={columnTitle}>Beyond work</h3>
+              <h3 className={columnTitle}>{t.beyondWork}</h3>
               <ul>
                 {extras.map((item) => (
                   <li key={item.title} data-reveal className="border-t border-border py-5">
@@ -258,8 +267,8 @@ export function Background() {
             </div>
           )}
           <div className="mt-6">
-            <ButtonLink href={profile.cv} arrow="out">
-              View full CV
+            <ButtonLink locale={locale} href={profile.cv} arrow="out">
+              {t.viewFullCv}
             </ButtonLink>
           </div>
         </div>
@@ -268,8 +277,9 @@ export function Background() {
   );
 }
 
-export function Skills() {
-  const { eyebrow, title, intro } = headings.skills;
+export function Skills({ locale }: { locale: Locale }) {
+  const { profile, skillGroups } = getContent(locale);
+  const { eyebrow, title, intro } = profile.headings.skills;
   const stars = toStars(skillGroups.filter((group) => !group.plain));
   const plain = skillGroups.filter((group) => group.plain);
   return (
@@ -307,7 +317,10 @@ export function Skills() {
   );
 }
 
-export function Status({ showContact }: { showContact: boolean }) {
+export function Status({ locale, showContact }: { locale: Locale; showContact: boolean }) {
+  const { profile } = getContent(locale);
+  const { headings, links } = profile;
+  const t = ui[locale];
   return (
     <section className="graph-paper graph-paper-dark on-dark relative isolate bg-dark py-20 text-dark-foreground lg:py-28">
       <div className="container-page grid gap-8 lg:grid-cols-[22rem_minmax(0,1fr)] lg:gap-16">
@@ -322,18 +335,18 @@ export function Status({ showContact }: { showContact: boolean }) {
             ))}
           </div>
           <div className="mt-9 flex flex-wrap gap-3">
-            <ButtonLink href={profile.cv} variant="light" arrow="out">
-              View CV
+            <ButtonLink locale={locale} href={profile.cv} variant="light" arrow="out">
+              {t.viewCv}
             </ButtonLink>
             {showContact && (
-              <ButtonLink href="/#contact" variant="dark">
-                Contact
+              <ButtonLink locale={locale} href="/#contact" variant="dark">
+                {t.contact}
               </ButtonLink>
             )}
-            <ButtonLink href={links.linkedin} variant="dark" arrow="out">
+            <ButtonLink locale={locale} href={links.linkedin} variant="dark" arrow="out">
               LinkedIn
             </ButtonLink>
-            <ButtonLink href={links.github} variant="dark" arrow="out">
+            <ButtonLink locale={locale} href={links.github} variant="dark" arrow="out">
               GitHub
             </ButtonLink>
           </div>
@@ -343,7 +356,10 @@ export function Status({ showContact }: { showContact: boolean }) {
   );
 }
 
-export function Contact() {
+export function Contact({ locale }: { locale: Locale }) {
+  const { profile } = getContent(locale);
+  const { headings, links } = profile;
+  const t = ui[locale];
   const { eyebrow, title, intro } = headings.contact;
   return (
     <section
@@ -355,17 +371,17 @@ export function Contact() {
         <h2 className="heading-2 mt-4 lg:text-6xl">{title}</h2>
         {intro && <p className="mt-6 max-w-2xl text-lg leading-[1.7] text-dark-muted">{intro}</p>}
         <div className="mt-10">
-          <CopyEmail email={profile.email} />
+          <CopyEmail locale={locale} email={profile.email} />
         </div>
         <div className="mt-6 flex flex-wrap items-center gap-3">
-          <ButtonLink href={links.linkedin} variant="dark" arrow="out">
+          <ButtonLink locale={locale} href={links.linkedin} variant="dark" arrow="out">
             LinkedIn
           </ButtonLink>
-          <ButtonLink href={links.github} variant="dark" arrow="out">
+          <ButtonLink locale={locale} href={links.github} variant="dark" arrow="out">
             GitHub
           </ButtonLink>
-          <ButtonLink href={profile.cv} variant="dark" arrow="out">
-            View CV
+          <ButtonLink locale={locale} href={profile.cv} variant="dark" arrow="out">
+            {t.viewCv}
           </ButtonLink>
         </div>
         <p className="mt-10 flex items-center gap-2 font-mono text-xs text-dark-muted">

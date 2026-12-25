@@ -1,7 +1,11 @@
 import type { ResultsTable as TableData } from "@/content/types";
+import type { Locale } from "@/lib/i18n";
+
+/** Scores are written with a decimal point in /content. */
+const score = (cell: string, locale: Locale) => (locale === "it" ? cell.replace(/^(\d+)\.(\d+)$/, "$1,$2") : cell);
 
 /** Scrolls sideways on small screens, with the row names kept in view. */
-export function ResultsTable({ table }: { table: TableData }) {
+export function ResultsTable({ locale, table }: { locale: Locale; table: TableData }) {
   const [first, ...columns] = table.columns;
   return (
     <figure data-reveal>
@@ -39,7 +43,7 @@ export function ResultsTable({ table }: { table: TableData }) {
                 </th>
                 {values.map((value, i) => (
                   <td key={columns[i]} className="px-2.5 py-2.5 text-right font-mono tabular-nums">
-                    {value}
+                    {score(value, locale)}
                   </td>
                 ))}
               </tr>

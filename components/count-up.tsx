@@ -1,11 +1,17 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { formatNumber, type Locale } from "@/lib/i18n";
 
 const DURATION = 900;
 
+/** Numbers as written in each language: 1,234.5 in English, 1.234,5 in Italian. */
+const numbers = { en: /\d[\d,]*(\.\d+)?/g, it: /\d[\d.]*(,\d+)?/g };
+const parse = (text: string, locale: Locale) =>
+  Number(locale === "it" ? text.replaceAll(".", "").replace(",", ".") : text.replaceAll(",", ""));
+
 /** Animates every number inside a string. The final value is what the server renders. */
-export function CountUp({ value }: { value: string }) {
+export function CountUp({ locale, value }: { locale: Locale; value: string }) {
   const ref = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
@@ -21,11 +27,8 @@ export function CountUp({ value }: { value: string }) {
         element.textContent =
           progress === 1
             ? value
-            : value.replace(/\d[\d,]*(\.\d+)?/g, (match, decimals?: string) =>
-                (Number(match.replaceAll(",", "")) * eased).toLocaleString("en-GB", {
-                  minimumFractionDigits: decimals ? decimals.length - 1 : 0,
-                  maximumFractionDigits: decimals ? decimals.length - 1 : 0,
-                }),
+            : value.replace(numbers[locale], (match, decimals?: string) =>
+                formatNumber(parse(match, locale) * eased, locale, decimals ? decimals.length - 1 : 0),
               );
         if (progress < 1) frame = requestAnimationFrame(tick);
       };
@@ -43,7 +46,7 @@ export function CountUp({ value }: { value: string }) {
       cancelAnimationFrame(frame);
       element.textContent = value;
     };
-  }, [value]);
+  }, [locale, value]);
 
   return (
     <>

@@ -1,8 +1,11 @@
 import type { Project } from "@/content/types";
+import { ui } from "@/content/ui";
+import type { Locale } from "@/lib/i18n";
 import { ProjectVisual } from "./project-visual";
 import { ButtonLink, Chip, Title } from "./ui";
 
-export function ProjectCard({ project, number }: { project: Project; number: number }) {
+export function ProjectCard({ locale, project, number }: { locale: Locale; project: Project; number: number }) {
+  const t = ui[locale];
   const cover = project.cover?.from === "images" ? project.images?.[project.cover.index] : undefined;
   // Very wide images, such as diagrams, get more room to stay readable.
   const columns = cover && cover.width / cover.height > 2.4 ? "lg:grid-cols-[2fr_3fr]" : "lg:grid-cols-2";
@@ -20,8 +23,8 @@ export function ProjectCard({ project, number }: { project: Project; number: num
         <p className="mt-4 text-[15px] leading-[1.7] text-muted">{project.summary}</p>
         <dl className="mt-6 flex flex-wrap gap-x-10 gap-y-4 text-sm">
           {[
-            ["Role", project.role],
-            ["Date", project.date],
+            [t.role, project.role],
+            [t.date, project.date],
           ].map(([term, value]) => (
             <div key={term}>
               <dt className="font-mono text-xs text-muted">{term}</dt>
@@ -29,7 +32,7 @@ export function ProjectCard({ project, number }: { project: Project; number: num
             </div>
           ))}
         </dl>
-        <ul className="mt-6 flex flex-wrap gap-2" aria-label="Tools">
+        <ul className="mt-6 flex flex-wrap gap-2" aria-label={t.tools}>
           {project.stack.map((tool) => (
             <li key={tool}>
               <Chip>{tool}</Chip>
@@ -37,12 +40,12 @@ export function ProjectCard({ project, number }: { project: Project; number: num
           ))}
         </ul>
         <div className="mt-7">
-          <ButtonLink href={`/projects/${project.slug}/`} variant="primary" arrow="right">
-            View case study<span className="sr-only">: {project.title}</span>
+          <ButtonLink locale={locale} href={`/projects/${project.slug}/`} variant="primary" arrow="right">
+            {t.viewCaseStudy}<span className="sr-only">: {project.title}</span>
           </ButtonLink>
         </div>
       </div>
-      <ProjectVisual project={project} />
+      <ProjectVisual locale={locale} project={project} />
     </article>
   );
 }

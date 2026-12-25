@@ -1,5 +1,7 @@
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import Link from "next/link";
+import { ui } from "@/content/ui";
+import { type Locale, localePath } from "@/lib/i18n";
 
 const variants = {
   primary: "border-accent bg-accent text-white hover:border-accent-strong hover:bg-accent-strong",
@@ -9,6 +11,8 @@ const variants = {
 };
 
 type ButtonLinkProps = {
+  locale: Locale;
+  /** Internal links are written as English addresses, such as /#contact. */
   href: string;
   variant?: keyof typeof variants;
   arrow?: "right" | "out";
@@ -16,7 +20,7 @@ type ButtonLinkProps = {
 };
 
 /** Internal links use the router. Files and other sites open in a new tab. */
-export function ButtonLink({ href, variant = "outline", arrow, children }: ButtonLinkProps) {
+export function ButtonLink({ locale, href, variant = "outline", arrow, children }: ButtonLinkProps) {
   const className = `group inline-flex h-11 items-center gap-2 rounded border px-5 text-sm font-medium transition-colors ${variants[variant]}`;
   const icon =
     arrow === "right" ? (
@@ -34,12 +38,12 @@ export function ButtonLink({ href, variant = "outline", arrow, children }: Butto
       <a href={href} target="_blank" rel="noopener noreferrer" className={className}>
         {children}
         {icon}
-        <span className="sr-only">(opens in a new tab)</span>
+        <span className="sr-only">{ui[locale].newTab}</span>
       </a>
     );
   }
   return (
-    <Link href={href} className={className}>
+    <Link href={localePath(locale, href)} className={className}>
       {children}
       {icon}
     </Link>
