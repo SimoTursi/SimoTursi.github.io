@@ -4,10 +4,11 @@ import { FileText, Menu, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import { Logo } from "./logo";
 
-type HeaderProps = { name: string; monogram: string; cv: string; links: { id: string; label: string }[] };
+type HeaderProps = { name: string; cv: string; links: { id: string; label: string }[] };
 
-export function Header({ name, monogram, cv, links }: HeaderProps) {
+export function Header({ name, cv, links }: HeaderProps) {
   const pathname = usePathname();
   const isHome = pathname === "/";
   const [scrolled, setScrolled] = useState(false);
@@ -65,9 +66,7 @@ export function Header({ name, monogram, cv, links }: HeaderProps) {
     >
       <div className="container-page flex h-16 items-center justify-between">
         <Link href="/#about" className="flex items-center gap-2.5 text-sm font-semibold" onClick={() => setOpen(false)}>
-          <span aria-hidden className="grid size-8 place-items-center rounded-sm border border-foreground font-mono text-[13px]">
-            {monogram}
-          </span>
+          <Logo className="size-9" />
           {name}
         </Link>
 

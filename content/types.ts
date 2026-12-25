@@ -175,7 +175,6 @@ const sectionIntro = z.strictObject({ eyebrow: text, title: text, intro: text.op
 
 export const profileSchema = z.strictObject({
   name: text,
-  monogram: z.string().min(1).max(3),
   eyebrow: text,
   tagline: text,
   bio: z.array(text).min(1),

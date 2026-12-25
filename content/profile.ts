@@ -2,7 +2,6 @@ import type { Profile } from "./types";
 
 export const profile: Profile = {
   name: "Simone Tursi",
-  monogram: "ST",
   eyebrow: "DTU · University of Melbourne · UPV · Università della Calabria",
   tagline: "Machine Learning, Data Science, AI & Operations Research for business",
   bio: [

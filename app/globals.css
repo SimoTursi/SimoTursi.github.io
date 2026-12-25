@@ -33,6 +33,7 @@
   --color-dark-foreground: var(--dark-foreground);
   --color-dark-muted: var(--dark-muted);
   --color-dark-border: var(--dark-border);
+  --color-dark-accent: var(--dark-accent);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }

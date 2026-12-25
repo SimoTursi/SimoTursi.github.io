@@ -38,7 +38,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         >
           Skip to content
         </a>
-        <Header name={name} monogram={profile.monogram} cv={profile.cv} links={navLinks} />
+        <Header name={name} cv={profile.cv} links={navLinks} />
         <main id="main">{children}</main>
         <Footer />
       </body>
