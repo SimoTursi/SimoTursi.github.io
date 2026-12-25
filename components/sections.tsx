@@ -6,7 +6,6 @@ import { Carousel } from "./carousel";
 import { Chart } from "./chart";
 import { CopyEmail } from "./copy-email";
 import { Metrics } from "./metrics";
-import { Pipeline } from "./pipeline";
 import { ProjectCard } from "./project-card";
 import { ProjectVisual } from "./project-visual";
 import { Badge, BulletList, ButtonLink, Chip, SectionHeading, Title } from "./ui";
@@ -119,12 +118,6 @@ export function Featured({ project }: { project: Project }) {
         </div>
         <div>
           {chart ? <Chart chart={chart} /> : <ProjectVisual project={project} />}
-          {project.pipeline && (
-            <div className="mt-10">
-              <h3 className="eyebrow mb-5 text-muted">Pipeline</h3>
-              <Pipeline steps={project.pipeline} />
-            </div>
-          )}
         </div>
       </div>
     </Section>
