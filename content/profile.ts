@@ -8,7 +8,6 @@ export const profile: Profile = {
   bio: [
     "Business Analytics student, starting the MSc at DTU (Honours Programme) in February 2027, after a B.S. in Computer Engineering at Università della Calabria (110/110 cum laude).",
     "My goal is to become a data scientist: using machine learning and optimisation to choose the best business decision.",
-    "Every good decision starts with a clear analysis. I use Excel, SQL and Python to clean and describe the data, and charts and dashboards that people understand at first glance.",
   ],
   availability:
     "Looking for a part-time student job in data science or data analysis in the Copenhagen area, from February 2027, 10 to 15 hours per week.",
