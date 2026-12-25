@@ -120,20 +120,6 @@ Append to `education` in the same file.
 },
 ```
 
-## Add a city to the international journey
-
-Append to `stops` in `content/journey.ts`, copying an existing entry. The photo is optional: 960 x 640, WebP, in `public/images/journey/`. The current ones are tinted from navy `#16283a` through `#7c93a8` to off-white `#f6f5f1`.
-
-Photo sources, all free to use without attribution (CC0 or public domain), from Wikimedia Commons:
-
-| City | Photo | Author |
-|---|---|---|
-| Rende | [Unical, Ponte Pietro Bucci, south end](https://commons.wikimedia.org/wiki/File:Unical_Ponte_Pietro_Bucci_South_End.jpg) | WolfgangFaber |
-| Lisbon | [Lisbon suspension bridge, sunset](https://commons.wikimedia.org/wiki/File:Lisbon_suspension_bridge_sunset._(Unsplash).jpg) | Simon Couball |
-| Valencia | [White architecture next to sky](https://commons.wikimedia.org/wiki/File:White_architecture_next_to_sky_(Unsplash).jpg) | Max Rentmeester |
-| Melbourne | [University of Melbourne, autumn](https://commons.wikimedia.org/wiki/File:University_of_Melbourne_autumn_(Unsplash).jpg) | Fabian Mardi |
-| Copenhagen | [Inside the Round Tower](https://commons.wikimedia.org/wiki/File:Inside_Helix_Rundet%C3%A5rn_Copenhagen_Denmark.jpg) | Jebulon |
-
 ## Add a skill
 
 Add a word to `items` in `content/skills.ts`, or append a new group:

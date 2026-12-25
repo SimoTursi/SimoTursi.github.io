@@ -152,8 +152,6 @@ export const journeySchema = z.strictObject({
       /** One sentence: what this place taught me. */
       lesson: text,
       text,
-      /** 960 x 640, in public/images/journey. */
-      image: imageSchema.optional(),
       /** Small extra fact under the text. */
       note: text.optional(),
       /** A stop that has not started yet: its dot is empty. */

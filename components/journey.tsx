@@ -1,4 +1,3 @@
-import Image from "next/image";
 import { journey, profile } from "@/content";
 import { Metrics } from "./metrics";
 import { Chip, SectionHeading } from "./ui";
@@ -19,7 +18,7 @@ export function JourneySection() {
             <li
               key={stop.city + stop.dates}
               data-reveal
-              className="group relative grid gap-x-12 gap-y-5 pb-14 pl-8 last:pb-0 sm:pl-12 lg:grid-cols-[minmax(0,4fr)_minmax(0,5fr)_minmax(0,4fr)]"
+              className="group relative grid gap-x-12 gap-y-5 pb-14 pl-8 last:pb-0 sm:pl-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]"
             >
               {i < journey.stops.length - 1 && (
                 <span aria-hidden className="absolute -bottom-6 left-[5px] top-6 w-px bg-accent-soft/60" />
@@ -35,15 +34,6 @@ export function JourneySection() {
                 </p>
                 <p className="mt-2 text-[15px] leading-relaxed text-accent">{stop.role}</p>
               </div>
-              {stop.image && (
-                <Image
-                  src={stop.image.src}
-                  alt={stop.image.alt}
-                  width={stop.image.width}
-                  height={stop.image.height}
-                  className="aspect-[3/2] w-full max-w-md rounded-sm border border-border object-cover lg:order-last lg:mt-2"
-                />
-              )}
               <div className="lg:pt-3">
                 <p className="text-xl font-medium leading-snug tracking-[-0.015em]">{stop.lesson}</p>
                 <p className="mt-3 max-w-xl leading-[1.7] text-muted">{stop.text}</p>
