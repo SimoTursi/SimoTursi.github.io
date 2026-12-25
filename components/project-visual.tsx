@@ -5,13 +5,16 @@ import { Chart } from "./chart";
 export function ProjectImage({ image }: { image: SiteImage }) {
   return (
     <figure data-reveal>
-      <Image
-        src={image.src}
-        alt={image.alt}
-        width={image.width}
-        height={image.height}
-        className="h-auto w-full rounded border border-border"
-      />
+      <a href={image.src} target="_blank" rel="noopener noreferrer" className="block cursor-zoom-in">
+        <Image
+          src={image.src}
+          alt={image.alt}
+          width={image.width}
+          height={image.height}
+          className="h-auto w-full rounded border border-border transition-colors hover:border-accent-soft"
+        />
+        <span className="sr-only">(opens full size in a new tab)</span>
+      </a>
       {image.caption && <figcaption className="mt-3 font-mono text-xs leading-relaxed text-muted">{image.caption}</figcaption>}
     </figure>
   );

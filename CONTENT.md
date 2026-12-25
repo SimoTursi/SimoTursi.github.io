@@ -79,6 +79,7 @@ images: [
     width: 1600,
     height: 900,
     caption: "Optional caption.",
+    section: "approach",             // optional: "problem", "approach" or "results" (default)
   },
 ],
 cover: { from: "images", index: 0 },  // optional: what the carousel shows

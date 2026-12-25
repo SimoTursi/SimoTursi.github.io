@@ -9,6 +9,7 @@ import { ProjectImage } from "@/components/project-visual";
 import { RevealObserver } from "@/components/reveal";
 import { Badge, BulletList, ButtonLink, Title } from "@/components/ui";
 import { profile, projects } from "@/content";
+import type { Project } from "@/content/types";
 
 export const dynamicParams = false;
 
@@ -45,9 +46,23 @@ function Block({ title, children }: { title: string; children: React.ReactNode }
   );
 }
 
+type Images = NonNullable<Project["images"]>;
+
+function Figures({ images }: { images: Images }) {
+  if (images.length === 0) return null;
+  return (
+    <div className="mt-10 grid gap-10">
+      {images.map((image) => (
+        <ProjectImage key={image.src} image={image} />
+      ))}
+    </div>
+  );
+}
+
 export default async function CaseStudy({ params }: Props) {
   const project = await findProject(params);
-  const { charts, images, results, learned, repo, demoUrl } = project;
+  const { charts, results, learned, repo, demoUrl } = project;
+  const imagesIn = (section: Images[number]["section"]) => project.images?.filter((i) => i.section === section) ?? [];
   const next = projects[(projects.indexOf(project) + 1) % projects.length];
 
   return (
@@ -95,6 +110,7 @@ export default async function CaseStudy({ params }: Props) {
                 <p key={p}>{p}</p>
               ))}
             </div>
+            <Figures images={imagesIn("problem")} />
           </Block>
 
           <Block title="Approach">
@@ -106,9 +122,10 @@ export default async function CaseStudy({ params }: Props) {
             <div className="max-w-3xl">
               <BulletList items={project.approach} muted />
             </div>
+            <Figures images={imagesIn("approach")} />
           </Block>
 
-          {(results || charts || images) && (
+          {(results || charts || imagesIn("results").length > 0) && (
             <Block title="Results">
               {results && (
                 <div className="max-w-3xl">
@@ -122,13 +139,7 @@ export default async function CaseStudy({ params }: Props) {
                   ))}
                 </div>
               )}
-              {images && (
-                <div className="mt-10 grid gap-10">
-                  {images.map((image) => (
-                    <ProjectImage key={image.src} image={image} />
-                  ))}
-                </div>
-              )}
+              <Figures images={imagesIn("results")} />
             </Block>
           )}
 

@@ -55,6 +55,11 @@ const imageSchema = z.strictObject({
   caption: text.optional(),
 });
 
+const projectImageSchema = imageSchema.extend({
+  /** Where the image goes in the case study. Results if left out. */
+  section: z.enum(["problem", "approach", "results"]).default("results"),
+});
+
 export const projectSchema = z.strictObject({
   slug: z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, "use lowercase letters, numbers and hyphens only"),
   title: text,
@@ -77,7 +82,7 @@ export const projectSchema = z.strictObject({
   pipeline: z.array(text).optional(),
   metrics: z.array(z.strictObject({ value: text, label: text })).optional(),
   charts: z.array(chartSchema).optional(),
-  images: z.array(imageSchema).optional(),
+  images: z.array(projectImageSchema).optional(),
   /** What the carousel shows: position (from 0) in `charts` or `images`. */
   cover: z.strictObject({ from: z.enum(["charts", "images"]), index: z.number().int().min(0) }).optional(),
   repo: z.url().optional(),
