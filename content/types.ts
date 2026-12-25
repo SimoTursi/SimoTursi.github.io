@@ -116,12 +116,16 @@ const timelineBase = {
   tag: text.optional(),
 };
 
+const courseSchema = z.strictObject({ name: text, grade: text.optional() });
+
 export const educationSchema = z.strictObject({
   ...timelineBase,
   school: text,
   degree: text,
   details: z.array(text).optional(),
-  coursework: z.array(z.strictObject({ name: text, grade: text.optional() })).optional(),
+  coursework: z.array(courseSchema).optional(),
+  /** The other courses, shown by the "See all coursework" button. */
+  moreCoursework: z.array(courseSchema).optional(),
   /** Explains the grading scale, below the coursework. */
   gradeNote: text.optional(),
 });
@@ -184,6 +188,7 @@ export type Chart = z.output<typeof chartSchema>;
 export type ResultsTable = z.output<typeof tableSchema>;
 export type SiteImage = z.output<typeof imageSchema>;
 export type Education = z.output<typeof educationSchema>;
+export type Course = z.output<typeof courseSchema>;
 export type Experience = z.output<typeof experienceSchema>;
 export type Extra = z.output<typeof extraSchema>;
 export type SkillGroup = z.output<typeof skillGroupSchema>;

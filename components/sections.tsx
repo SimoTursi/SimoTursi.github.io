@@ -1,7 +1,7 @@
-import { MapPin } from "lucide-react";
+import { MapPin, Plus } from "lucide-react";
 import Image from "next/image";
 import { education, experience, extras, profile, projects, skillGroups } from "@/content";
-import type { Project } from "@/content/types";
+import type { Course, Project } from "@/content/types";
 import { Carousel } from "./carousel";
 import { Chart } from "./chart";
 import { CopyEmail } from "./copy-email";
@@ -161,6 +161,19 @@ function TimelineEntry({ title, subtitle, dates, place, tag, children }: EntryPr
   );
 }
 
+function CourseList({ courses }: { courses: Course[] }) {
+  return (
+    <ul className="grid gap-x-8 text-sm sm:grid-cols-2">
+      {courses.map(({ name, grade }) => (
+        <li key={name} className="flex items-baseline justify-between gap-4 border-b border-border py-2.5">
+          {name}
+          {grade && <span className="shrink-0 whitespace-nowrap font-mono text-xs tabular-nums text-accent">{grade}</span>}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 export function Background() {
   const columnTitle = "mb-6 text-sm font-semibold uppercase tracking-wide";
   return (
@@ -188,16 +201,19 @@ export function Background() {
                   {item.coursework && (
                     <>
                       <h5 className="eyebrow mb-1 mt-6 text-muted">Selected coursework</h5>
-                      <ul className="grid gap-x-8 text-sm sm:grid-cols-2">
-                        {item.coursework.map(({ name, grade }) => (
-                          <li key={name} className="flex items-baseline justify-between gap-4 border-b border-border py-2.5">
-                            {name}
-                            {grade && (
-                              <span className="shrink-0 whitespace-nowrap font-mono text-xs tabular-nums text-accent">{grade}</span>
-                            )}
-                          </li>
-                        ))}
-                      </ul>
+                      <CourseList courses={item.coursework} />
+                      {item.moreCoursework && (
+                        <details className="group mt-5">
+                          <summary className="inline-flex h-10 cursor-pointer list-none items-center gap-2 rounded border border-border px-4 text-sm font-medium transition-colors hover:border-accent-soft hover:bg-background [&::-webkit-details-marker]:hidden">
+                            <Plus aria-hidden size={14} className="transition-transform group-open:rotate-45" />
+                            <span className="group-open:hidden">See all coursework</span>
+                            <span className="hidden group-open:inline">Show fewer courses</span>
+                          </summary>
+                          <div className="mt-3">
+                            <CourseList courses={item.moreCoursework} />
+                          </div>
+                        </details>
+                      )}
                       {item.gradeNote && <p className="mt-3 text-xs leading-relaxed text-muted">{item.gradeNote}</p>}
                     </>
                   )}

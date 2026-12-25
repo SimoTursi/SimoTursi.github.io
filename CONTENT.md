@@ -115,6 +115,7 @@ Append to `education` in the same file.
   place: "City, Country",
   details: ["Optional line."],       // optional
   coursework: [{ name: "Course name", grade: "30/30" }],  // optional, grade too
+  moreCoursework: [{ name: "Another course", grade: "29/30" }],  // optional: behind "See all coursework"
 },
 ```
 
