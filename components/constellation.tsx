@@ -4,14 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import type { Star, StarMap } from "@/lib/constellation";
 
 const MAX_LINKS = 4;
-/** How many --field-N colours globals.css defines. More groups than this start again from the first. */
-const FIELD_COLOURS = 5;
 
-const fieldColour = (index: number) => ({ "--field": `var(--field-${(index % FIELD_COLOURS) + 1})` }) as React.CSSProperties;
-
-type LinesProps = { map: StarMap; stars: Star[]; groups: string[]; field?: string; className: string };
-
-function Lines({ map, stars, groups, field, className }: LinesProps) {
+function Lines({ map, stars, field, className }: { map: StarMap; stars: Star[]; field?: string; className: string }) {
   return (
     <svg aria-hidden viewBox="0 0 100 100" preserveAspectRatio="none" className={`absolute inset-0 size-full ${className}`}>
       {map.links.map(([a, b]) => (
@@ -23,8 +17,6 @@ function Lines({ map, stars, groups, field, className }: LinesProps) {
           y2={map.points[b].y}
           vectorEffect="non-scaling-stroke"
           className="star-line"
-          // A line between two fields keeps the neutral colour.
-          style={stars[a].group === stars[b].group ? fieldColour(groups.indexOf(stars[a].group)) : undefined}
           data-field={field !== undefined && stars[a].group === field && stars[b].group === field}
         />
       ))}
@@ -119,66 +111,56 @@ export function Constellation({ stars, wide, compact }: { stars: Star[]; wide: S
   }
 
   return (
-    <>
-      <ul aria-hidden data-reveal className="mb-4 flex flex-wrap justify-center gap-x-8 gap-y-2 text-sm font-medium lg:mb-6">
-        {groups.map((group, i) => (
-          <li key={group} style={fieldColour(i)} className="flex items-center gap-2.5">
-            <span className="star-key" />
-            {group}
+    <div
+      ref={stage}
+      data-reveal
+      data-live={near.length > 0}
+      className="star-map relative"
+      style={{ "--rows": compact.rows, "--rows-wide": wide.rows } as React.CSSProperties}
+      onPointerDown={follow}
+      onPointerMove={(event) => event.pointerType !== "touch" && follow(event)}
+      onPointerLeave={(event) => event.pointerType !== "touch" && leave()}
+    >
+      <Lines map={compact} stars={stars} field={field} className="lg:hidden" />
+      <Lines map={wide} stars={stars} field={field} className="hidden lg:block" />
+      <svg ref={cursor} aria-hidden className="star-cursor">
+        {Array.from({ length: MAX_LINKS }, (_, i) => (
+          <line key={i} />
+        ))}
+        <circle r="3.5" />
+      </svg>
+      <ul>
+        {groups.map((group) => (
+          <li key={group}>
+            <h3 className="sr-only">{group}</h3>
+            <ul>
+              {stars.map((star, i) =>
+                star.group === group ? (
+                  <li
+                    key={star.name}
+                    data-near={near.includes(i)}
+                    data-field={field === group}
+                    className="star"
+                    style={
+                      {
+                        "--x": `${compact.points[i].x}%`,
+                        "--y": `${compact.points[i].y}%`,
+                        "--x-wide": `${wide.points[i].x}%`,
+                        "--y-wide": `${wide.points[i].y}%`,
+                        "--twinkle": `${(i * 1.7) % 6}s`,
+                      } as React.CSSProperties
+                    }
+                  >
+                    <span aria-hidden className="star-dot" />
+                    {star.name}
+                  </li>
+                ) : null,
+              )}
+            </ul>
           </li>
         ))}
       </ul>
-      <div
-        ref={stage}
-        data-reveal
-        data-live={near.length > 0}
-        className="star-map relative"
-        style={{ "--rows": compact.rows, "--rows-wide": wide.rows } as React.CSSProperties}
-        onPointerDown={follow}
-        onPointerMove={(event) => event.pointerType !== "touch" && follow(event)}
-        onPointerLeave={(event) => event.pointerType !== "touch" && leave()}
-      >
-        <Lines map={compact} stars={stars} groups={groups} field={field} className="lg:hidden" />
-        <Lines map={wide} stars={stars} groups={groups} field={field} className="hidden lg:block" />
-        <svg ref={cursor} aria-hidden className="star-cursor">
-          {Array.from({ length: MAX_LINKS }, (_, i) => (
-            <line key={i} />
-          ))}
-          <circle r="3.5" />
-        </svg>
-        <ul>
-          {groups.map((group, g) => (
-            <li key={group} style={fieldColour(g)}>
-              <h3 className="sr-only">{group}</h3>
-              <ul>
-                {stars.map((star, i) =>
-                  star.group === group ? (
-                    <li
-                      key={star.name}
-                      data-near={near.includes(i)}
-                      data-field={field === group}
-                      className="star"
-                      style={
-                        {
-                          "--x": `${compact.points[i].x}%`,
-                          "--y": `${compact.points[i].y}%`,
-                          "--x-wide": `${wide.points[i].x}%`,
-                          "--y-wide": `${wide.points[i].y}%`,
-                          "--twinkle": `${(i * 1.7) % 6}s`,
-                        } as React.CSSProperties
-                      }
-                    >
-                      <span aria-hidden className="star-dot" />
-                      {star.name}
-                    </li>
-                  ) : null,
-                )}
-              </ul>
-            </li>
-          ))}
-        </ul>
-        <p ref={label} aria-hidden className="star-field" />
-      </div>
-    </>
+      <p ref={label} aria-hidden className="star-field" />
+    </div>
   );
 }

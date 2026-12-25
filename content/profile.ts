@@ -66,7 +66,7 @@ export const profile: Localised<Profile> = {
     },
     skills: {
       eyebrow: { en: "Capabilities", it: "Strumenti e metodi" },
-      title: { en: "Technical skills", it: "Competenze tecniche" },
+      title: { en: "Technical breadth", it: "Competenze tecniche" },
       intro: { en: "The tools and methods I have used in my studies, research and projects.", it: "Gli strumenti e i metodi che ho usato negli studi, nella ricerca e nei progetti." },
     },
     status: { eyebrow: { en: "Status", it: "Stato" }, title: { en: "Currently", it: "In questo momento" } },
