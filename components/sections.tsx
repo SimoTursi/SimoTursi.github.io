@@ -2,8 +2,10 @@ import { MapPin, Plus } from "lucide-react";
 import Image from "next/image";
 import { education, experience, extras, profile, projects, skillGroups } from "@/content";
 import type { Course, Project } from "@/content/types";
+import { buildStarMap, toStars } from "@/lib/constellation";
 import { Carousel } from "./carousel";
 import { Chart } from "./chart";
+import { Constellation } from "./constellation";
 import { CopyEmail } from "./copy-email";
 import { Metrics } from "./metrics";
 import { ProjectCard } from "./project-card";
@@ -267,24 +269,41 @@ export function Background() {
 }
 
 export function Skills() {
+  const { eyebrow, title, intro } = headings.skills;
+  const stars = toStars(skillGroups.filter((group) => !group.plain));
+  const plain = skillGroups.filter((group) => group.plain);
   return (
-    <Section id="skills">
-      <SectionHeading {...headings.skills} />
-      <ul className="mt-14 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
-        {skillGroups.map((group, i) => (
-          <li key={group.title} data-reveal style={stagger(i)} className="border-l border-border pl-6">
-            <h3 className="eyebrow text-accent">{group.title}</h3>
-            <ul className="mt-4 flex flex-wrap gap-2">
+    <section
+      id="skills"
+      className="on-dark overflow-hidden border-t border-border bg-dark-surface py-20 text-dark-foreground lg:py-28"
+    >
+      <div className="container-page">
+        <div data-reveal className="mx-auto max-w-2xl text-center">
+          <p className="eyebrow text-dark-muted">{eyebrow}</p>
+          <h2 className="heading-2 mt-4">{title}</h2>
+          {intro && <p className="mt-5 text-lg leading-[1.7] text-dark-muted">{intro}</p>}
+        </div>
+        {stars.length > 0 && (
+          <div className="mt-14">
+            <Constellation
+              stars={stars}
+              wide={buildStarMap(stars, { columns: 7, cellWidth: 168, cellHeight: 160, jitterX: 0.24, jitterY: 0.1, fill: "columns" })}
+              compact={buildStarMap(stars, { columns: 3, cellWidth: 109, cellHeight: 108, jitterX: 0.1, jitterY: 0.06, fill: "rows" })}
+            />
+          </div>
+        )}
+        {plain.map((group) => (
+          <div key={group.title} data-reveal className="mt-12 text-center">
+            <h3 className="eyebrow text-dark-muted">{group.title}</h3>
+            <ul className="mt-3 flex flex-wrap justify-center gap-x-6 gap-y-1 text-[15px]">
               {group.items.map((item) => (
-                <li key={item} className="rounded-sm border border-border bg-surface px-2.5 py-1 text-sm">
-                  {item}
-                </li>
+                <li key={item}>{item}</li>
               ))}
             </ul>
-          </li>
+          </div>
         ))}
-      </ul>
-    </Section>
+      </div>
+    </section>
   );
 }
 

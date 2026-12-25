@@ -21,5 +21,5 @@ export const skillGroups: SkillGroup[] = [
     ],
   },
   { title: "BI & Visualisation", items: ["Power Query", "DAX", "Dashboards", "Excel"] },
-  { title: "Languages", items: ["Italian (native)", "English (C1)", "Spanish (B1)"] },
+  { title: "Languages", items: ["Italian (native)", "English (C1)", "Spanish (B1)"], plain: true },
 ];

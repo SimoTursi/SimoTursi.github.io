@@ -127,6 +127,8 @@ Add a word to `items` in `content/skills.ts`, or append a new group:
 { title: "Cloud", items: ["Azure"] },
 ```
 
+The star map places new skills and draws the lines by itself: skills of the same group are joined together. A group with `plain: true` (like Languages) is a simple line under the map.
+
 ## Hide a section
 
 In `content/profile.ts`, set it to `false` under `show`. Its menu link disappears too.
