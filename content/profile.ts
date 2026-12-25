@@ -99,6 +99,6 @@ export const profile: Profile = {
   ],
   status: [
     "Moving to Copenhagen to start the MSc in Business Analytics at DTU in February 2027.",
-    "Looking for a part-time student job in data science or data analysis, 10 to 15 hours per week.",
+    "Open to work: part-time job from February 2027.",
   ],
 };
