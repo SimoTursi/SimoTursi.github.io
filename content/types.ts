@@ -96,6 +96,8 @@ export const projectSchema = z.strictObject({
   limits: z.array(text).optional(),
   /** Optional extras: a missing field hides its block. */
   featured: z.boolean().optional(),
+  /** Square photos next to the title in the featured section. With more than one, they change on their own. */
+  featuredImages: z.array(imageSchema).min(1).optional(),
   order: z.number().optional(),
   badge: text.optional(),
   scope: z.array(text).optional(),

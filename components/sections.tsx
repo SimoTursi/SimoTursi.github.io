@@ -10,6 +10,7 @@ import { Chart } from "./chart";
 import { Constellation } from "./constellation";
 import { CopyEmail } from "./copy-email";
 import { Metrics } from "./metrics";
+import { PhotoGallery } from "./photo-gallery";
 import { ProjectCard } from "./project-card";
 import { ProjectVisual } from "./project-visual";
 import { Badge, BulletList, ButtonLink, Chip, SectionHeading, Title } from "./ui";
@@ -123,11 +124,18 @@ export function Featured({ locale, project }: { locale: Locale; project: Project
   const chart = project.charts?.[0];
   return (
     <Section id="featured" white>
-      <div data-reveal className="max-w-3xl">
-        <p className="eyebrow text-accent">{t.featuredProject}</p>
-        <h2 className="heading-2 mb-5 mt-4"><Title>{project.title}</Title></h2>
-        {project.badge && <Badge>{project.badge}</Badge>}
-        <p className="mt-5 text-lg leading-[1.7] text-muted">{project.summary}</p>
+      <div className="flex flex-col gap-10 lg:flex-row lg:items-center lg:justify-between lg:gap-16">
+        <div data-reveal className="max-w-3xl">
+          <p className="eyebrow text-accent">{t.featuredProject}</p>
+          <h2 className="heading-2 mb-5 mt-4"><Title>{project.title}</Title></h2>
+          {project.badge && <Badge>{project.badge}</Badge>}
+          <p className="mt-5 text-lg leading-[1.7] text-muted">{project.summary}</p>
+        </div>
+        {project.featuredImages && (
+          <div data-reveal className="w-full max-w-sm shrink-0 lg:w-88">
+            <PhotoGallery locale={locale} images={project.featuredImages} />
+          </div>
+        )}
       </div>
       {project.metrics && (
         <div className="mt-10">

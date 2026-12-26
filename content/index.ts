@@ -56,6 +56,7 @@ function load(locale: Locale) {
   for (const p of projects) {
     if (seen.has(p.slug)) throw new Error(`\n\nContent error in content/projects.ts\nDuplicate slug: ${p.slug}\n`);
     seen.add(p.slug);
+    p.featuredImages?.forEach((image) => assertAsset("projects.ts", image.src));
     p.images?.forEach((image) => assertAsset("projects.ts", image.src));
     if (p.cover && !p[p.cover.from]?.[p.cover.index]) {
       throw new Error(

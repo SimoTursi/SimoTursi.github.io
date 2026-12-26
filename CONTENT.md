@@ -62,7 +62,7 @@ Append an object to the list in `content/projects.ts`. The carousel, the counter
 - `order: 1` puts a project first. Projects without `order` follow, as they appear in the file.
 - `featured: true` shows it in the featured section. Use it on one project only: the first one wins.
 - `findings` (questions and answers), `table` (a results table) and `limits` add detail to the case study. Copy the format from the thesis project.
-- `badge`, `scope` and `contributions` add detail to the featured section.
+- `badge`, `scope`, `contributions` and `featuredImages` (square photos next to the title, which change on their own) add detail to the featured section.
 
 ### Add a chart
 
