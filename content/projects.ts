@@ -268,7 +268,7 @@ export const projects: Localised<ProjectInput>[] = [
     summary:
       { en: "An assistant that answers questions about pharmaceutical regulations using only 24 official guidelines, shows the source of every statement, and says so when the documents do not contain the answer.", it: "Un assistente che risponde a domande sulla normativa farmaceutica usando solo 24 linee guida ufficiali, mostra la fonte di ogni affermazione e lo dichiara quando i documenti non contengono la risposta." },
     role: { en: "Personal project", it: "Progetto personale" },
-    date: { en: "Dec 2026", it: "Dic 2026" },
+    date: "2026",
     stack: ["Python", "SQL", "sentence-transformers", "Anthropic API", "Streamlit"],
     metrics: [
       { value: "87%", label: { en: "of final test questions with the right passage in the top 5", it: "delle domande del test finale con il passaggio giusto tra i primi 5" } },
