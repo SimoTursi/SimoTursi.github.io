@@ -4,7 +4,7 @@ All text and data live in `/content`. To add something, edit one entry there. Yo
 
 | I want to change | File |
 |---|---|
-| Name, bio, availability, email, links, section titles, focus areas | `content/profile.ts` |
+| Name, university path, bio, availability, email, links, section titles, focus areas | `content/profile.ts` |
 | Projects | `content/projects.ts` |
 | Education, experience, extras | `content/background.ts` |
 | International journey, one entry per city | `content/journey.ts` |

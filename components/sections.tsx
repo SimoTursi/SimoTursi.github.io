@@ -1,7 +1,7 @@
 import { MapPin, Plus } from "lucide-react";
 import Image from "next/image";
 import { getContent } from "@/content";
-import type { Course, Project } from "@/content/types";
+import type { Course, Profile, Project } from "@/content/types";
 import { ui } from "@/content/ui";
 import { buildStarMap, toStars } from "@/lib/constellation";
 import type { Locale } from "@/lib/i18n";
@@ -24,16 +24,45 @@ function Section({ id, white, children }: { id: string; white?: boolean; childre
   );
 }
 
+/** University logos in one colour, joined by a line with one dot per step. */
+function UniversityPath({ items }: { items: NonNullable<Profile["universities"]> }) {
+  return (
+    <ol className="uni-path relative mx-auto flex max-w-lg justify-between">
+      {items.map(({ name, label, logo, width, height, next }, i) => (
+        <li key={name} className="uni-step relative flex w-16 flex-col items-center" style={{ "--step": i / Math.max(items.length - 1, 1) } as React.CSSProperties}>
+          <span className="flex h-12 items-center">
+            <span
+              role="img"
+              aria-label={name}
+              className="uni-logo block bg-accent"
+              style={{ width: `${width}rem`, height: `${height}rem`, maskImage: `url(${logo})` }}
+            />
+          </span>
+          <span
+            aria-hidden
+            className={`relative mt-3 size-[9px] rounded-full border-2 border-accent ${next ? "bg-background" : "bg-accent"}`}
+          />
+          <span aria-hidden className="mt-2 font-mono text-[11px] leading-4 text-muted">{label}</span>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
 export function Hero({ locale, showProjects, showContact }: { locale: Locale; showProjects: boolean; showContact: boolean }) {
   const { profile } = getContent(locale);
   const { photo } = profile;
   const t = ui[locale];
   return (
-    <section id="about" className="graph-paper relative isolate overflow-hidden pb-16 pt-12 sm:pt-16 lg:pb-24 lg:pt-24">
+    <section id="about" className="graph-paper relative isolate overflow-hidden pb-16 pt-12 sm:pt-16 lg:pb-20 lg:pt-10">
+      {profile.universities && (
+        <div className="container-page mb-10 lg:mb-12">
+          <UniversityPath items={profile.universities} />
+        </div>
+      )}
       <div className="container-page grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_24rem] lg:gap-20">
         <div>
-          <p className="eyebrow text-muted">{profile.eyebrow}</p>
-          <h1 className="mt-5 text-[clamp(2.5rem,1.6rem+4vw,4.5rem)] font-semibold leading-none tracking-[-0.035em]">
+          <h1 className="text-[clamp(2.5rem,1.6rem+4vw,4.5rem)] font-semibold leading-none tracking-[-0.035em]">
             {profile.name}
           </h1>
           <p className="mt-5 text-balance text-xl font-medium leading-snug tracking-[-0.015em] sm:text-2xl">{profile.tagline}</p>

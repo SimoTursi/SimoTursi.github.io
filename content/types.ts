@@ -179,7 +179,22 @@ const sectionIntro = z.strictObject({ eyebrow: text, title: text, intro: text.op
 
 export const profileSchema = z.strictObject({
   name: text,
-  eyebrow: text,
+  /** The path above the name, in order. Logos are one-colour shapes on a transparent background: the site colours them. */
+  universities: z
+    .array(
+      z.strictObject({
+        name: text,
+        /** Short name under the logo. */
+        label: text,
+        logo: assetPath,
+        /** Size on the page, in rem. */
+        width: z.number().positive(),
+        height: z.number().positive(),
+        /** Not started yet: its dot is empty. */
+        next: z.boolean().optional(),
+      }),
+    )
+    .optional(),
   tagline: text,
   bio: z.array(text).min(1),
   availability: text.optional(),

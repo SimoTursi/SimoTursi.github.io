@@ -50,6 +50,7 @@ function load(locale: Locale) {
   const featuredProject = projects.find((p) => p.featured);
 
   for (const path of [profile.cv, profile.photo.src, profile.seo.image]) assertAsset("profile.ts", path);
+  profile.universities?.forEach(({ logo }) => assertAsset("profile.ts", logo));
 
   const seen = new Set<string>();
   for (const p of projects) {
