@@ -114,10 +114,15 @@ function CaseStudy({ locale, project }: { locale: Locale; project: Project }) {
                 <Pipeline steps={project.pipeline} />
               </div>
             )}
+            {imagesIn("approach").filter((i) => i.aboveText).map((image) => (
+              <div key={image.src} className="mb-10">
+                <ProjectImage locale={locale} image={image} />
+              </div>
+            ))}
             <div className="max-w-3xl">
               <BulletList items={project.approach} muted />
             </div>
-            <Figures locale={locale} images={imagesIn("approach")} />
+            <Figures locale={locale} images={imagesIn("approach").filter((i) => !i.aboveText)} />
           </Block>
 
           {(results || findings || charts || table || imagesIn("results").length > 0) && (

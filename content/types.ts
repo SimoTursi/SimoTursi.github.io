@@ -69,8 +69,12 @@ const imageSchema = z.strictObject({
 });
 
 const projectImageSchema = imageSchema.extend({
+  /** For an animated `src`: the still image shown to people who turned animations off. */
+  still: assetPath.optional(),
   /** Where the image goes in the case study. Results if left out. */
   section: z.enum(["problem", "approach", "results"]).default("results"),
+  /** Approach only: show the image above the text instead of below it. */
+  aboveText: z.boolean().optional(),
 });
 
 export const projectSchema = z.strictObject({
@@ -214,6 +218,7 @@ export type Project = z.output<typeof projectSchema>;
 export type Chart = z.output<typeof chartSchema>;
 export type ResultsTable = z.output<typeof tableSchema>;
 export type SiteImage = z.output<typeof imageSchema>;
+export type ProjectImage = z.output<typeof projectImageSchema>;
 export type Education = z.output<typeof educationSchema>;
 export type Course = z.output<typeof courseSchema>;
 export type Experience = z.output<typeof experienceSchema>;

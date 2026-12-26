@@ -99,7 +99,9 @@ images: [
     width: 1600,
     height: 900,
     caption: "Optional caption.",
+    still: "/images/projects/my-new-project/still.webp",  // optional: for an animated WebP, shown when animations are off
     section: "approach",             // optional: "problem", "approach" or "results" (default)
+    aboveText: true,                 // optional, approach only: above the text instead of below
   },
 ],
 cover: { from: "images", index: 0 },  // optional: what the carousel shows

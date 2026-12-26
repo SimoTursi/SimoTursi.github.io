@@ -1,20 +1,23 @@
 import Image from "next/image";
-import type { Project, SiteImage } from "@/content/types";
+import type { Project, ProjectImage as ProjectImageData } from "@/content/types";
 import { ui } from "@/content/ui";
 import type { Locale } from "@/lib/i18n";
 import { Chart } from "./chart";
 
-export function ProjectImage({ locale, image }: { locale: Locale; image: SiteImage }) {
+export function ProjectImage({ locale, image }: { locale: Locale; image: ProjectImageData }) {
   return (
     <figure data-reveal>
       <a href={image.src} target="_blank" rel="noopener noreferrer" className="block cursor-zoom-in">
-        <Image
-          src={image.src}
-          alt={image.alt}
-          width={image.width}
-          height={image.height}
-          className="h-auto w-full rounded border border-border transition-colors hover:border-accent-soft"
-        />
+        <picture>
+          {image.still && <source media="(prefers-reduced-motion: reduce)" srcSet={image.still} />}
+          <Image
+            src={image.src}
+            alt={image.alt}
+            width={image.width}
+            height={image.height}
+            className="h-auto w-full rounded border border-border transition-colors hover:border-accent-soft"
+          />
+        </picture>
         <span className="sr-only">{ui[locale].fullSize}</span>
       </a>
       {image.caption && <figcaption className="mt-3 font-mono text-xs leading-relaxed text-muted">{image.caption}</figcaption>}
