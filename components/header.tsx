@@ -105,7 +105,7 @@ export function Header({ locale, name, cv, links, languageSwitch }: HeaderProps)
     >
       <div className="container-page flex h-16 items-center justify-between">
         <Link href={localePath(locale, "/#about")} className="flex items-center gap-2.5 text-sm font-semibold" onClick={() => setOpen(false)}>
-          <Logo className="size-9" />
+          <Logo className="size-10" />
           {name}
         </Link>
 
