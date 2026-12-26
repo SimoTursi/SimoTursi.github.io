@@ -5,7 +5,7 @@ import type { Star, StarMap } from "@/lib/constellation";
 
 const MAX_LINKS = 4;
 
-function Lines({ map, stars, field, className }: { map: StarMap; stars: Star[]; field?: string; className: string }) {
+function Lines({ map, live, className }: { map: StarMap; live: boolean; className: string }) {
   return (
     <svg aria-hidden viewBox="0 0 100 100" preserveAspectRatio="none" className={`absolute inset-0 size-full ${className}`}>
       {map.links.map(([a, b]) => (
@@ -17,7 +17,7 @@ function Lines({ map, stars, field, className }: { map: StarMap; stars: Star[]; 
           y2={map.points[b].y}
           vectorEffect="non-scaling-stroke"
           className="star-line"
-          data-field={field !== undefined && stars[a].group === field && stars[b].group === field}
+          data-field={live}
         />
       ))}
     </svg>
@@ -25,19 +25,17 @@ function Lines({ map, stars, field, className }: { map: StarMap; stars: Star[]; 
 }
 
 /**
- * Skills as a star map. The pointer becomes one more star: lines follow it to the closest skills,
- * and a label names the field of the nearest one. On touch screens a tap does the same.
+ * One field of skills as a small star map. The pointer becomes one more star and lines follow it
+ * to the closest skills. On touch screens a tap does the same.
  */
 export function Constellation({ stars, wide, compact }: { stars: Star[]; wide: StarMap; compact: StarMap }) {
   /** Closest skills, nearest first. Empty when the pointer is away. */
   const [near, setNear] = useState<number[]>([]);
   const stage = useRef<HTMLDivElement>(null);
   const cursor = useRef<SVGSVGElement>(null);
-  const label = useRef<HTMLParagraphElement>(null);
   const motion = useRef({ x: 0, y: 0, toX: 0, toY: 0, on: false, frame: 0, time: 0 });
 
-  const groups = [...new Set(stars.map((star) => star.group))];
-  const field = near.length ? stars[near[0]].group : undefined;
+  const live = near.length > 0;
 
   useEffect(() => {
     const state = motion.current;
@@ -48,7 +46,7 @@ export function Constellation({ stars, wide, compact }: { stars: Star[]; wide: S
   function draw(now: number) {
     const m = motion.current;
     m.frame = 0;
-    if (!m.on || !stage.current || !cursor.current || !label.current) return;
+    if (!m.on || !stage.current || !cursor.current) return;
     // Based on elapsed time, so the speed is the same on slow and fast screens.
     const step = 1 - Math.exp(-(m.time ? now - m.time : 16) / 65);
     m.time = now;
@@ -82,11 +80,6 @@ export function Constellation({ stars, wide, compact }: { stars: Star[]; wide: S
     dot?.setAttribute("cx", String(m.x));
     dot?.setAttribute("cy", String(m.y));
 
-    label.current.textContent = stars[closest[0].i].group;
-    const half = label.current.offsetWidth / 2;
-    const labelX = Math.min(Math.max(m.x, half), width - half);
-    label.current.style.transform = `translate(${labelX - half}px, ${m.y - 48}px)`;
-
     const next = closest.map((p) => p.i);
     setNear((old) => (old.join() === next.join() ? old : next));
     if (settled) m.time = 0;
@@ -114,15 +107,15 @@ export function Constellation({ stars, wide, compact }: { stars: Star[]; wide: S
     <div
       ref={stage}
       data-reveal
-      data-live={near.length > 0}
+      data-live={live}
       className="star-map relative"
       style={{ "--rows": compact.rows, "--rows-wide": wide.rows } as React.CSSProperties}
       onPointerDown={follow}
       onPointerMove={(event) => event.pointerType !== "touch" && follow(event)}
       onPointerLeave={(event) => event.pointerType !== "touch" && leave()}
     >
-      <Lines map={compact} stars={stars} field={field} className="lg:hidden" />
-      <Lines map={wide} stars={stars} field={field} className="hidden lg:block" />
+      <Lines map={compact} live={live} className="lg:hidden" />
+      <Lines map={wide} live={live} className="hidden lg:block" />
       <svg ref={cursor} aria-hidden className="star-cursor">
         {Array.from({ length: MAX_LINKS }, (_, i) => (
           <line key={i} />
@@ -130,37 +123,26 @@ export function Constellation({ stars, wide, compact }: { stars: Star[]; wide: S
         <circle r="3.5" />
       </svg>
       <ul>
-        {groups.map((group) => (
-          <li key={group}>
-            <h3 className="sr-only">{group}</h3>
-            <ul>
-              {stars.map((star, i) =>
-                star.group === group ? (
-                  <li
-                    key={star.name}
-                    data-near={near.includes(i)}
-                    data-field={field === group}
-                    className="star"
-                    style={
-                      {
-                        "--x": `${compact.points[i].x}%`,
-                        "--y": `${compact.points[i].y}%`,
-                        "--x-wide": `${wide.points[i].x}%`,
-                        "--y-wide": `${wide.points[i].y}%`,
-                        "--twinkle": `${(i * 1.7) % 6}s`,
-                      } as React.CSSProperties
-                    }
-                  >
-                    <span aria-hidden className="star-dot" />
-                    {star.name}
-                  </li>
-                ) : null,
-              )}
-            </ul>
+        {stars.map((star, i) => (
+          <li
+            key={star.name}
+            data-near={near.includes(i)}
+            className="star"
+            style={
+              {
+                "--x": `${compact.points[i].x}%`,
+                "--y": `${compact.points[i].y}%`,
+                "--x-wide": `${wide.points[i].x}%`,
+                "--y-wide": `${wide.points[i].y}%`,
+                "--twinkle": `${(i * 1.7) % 6}s`,
+              } as React.CSSProperties
+            }
+          >
+            <span aria-hidden className="star-dot" />
+            {star.name}
           </li>
         ))}
       </ul>
-      <p ref={label} aria-hidden className="star-field" />
     </div>
   );
 }

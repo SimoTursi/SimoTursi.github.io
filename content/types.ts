@@ -169,7 +169,7 @@ export const journeySchema = z.strictObject({
 export const skillGroupSchema = z.strictObject({
   title: text,
   items: z.array(text).min(1),
-  /** Shown as a simple line under the star map instead of inside it, e.g. spoken languages. */
+  /** Shown as a simple line under the star maps instead of as one of them, e.g. spoken languages. */
   plain: z.boolean().optional(),
 });
 
