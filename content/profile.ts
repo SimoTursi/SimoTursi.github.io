@@ -6,7 +6,7 @@ export const profile: Localised<Profile> = {
   eyebrow: "DTU · University of Melbourne · UPV · Università della Calabria",
   tagline: { en: "Machine Learning, Data Science, AI & Operations Research for business", it: "Machine learning, data science, AI e ricerca operativa per il business" },
   bio: [
-    { en: "Business Analytics student, starting the MSc at DTU (Honours Programme) in February 2027, after a B.S. in Computer Engineering at Università della Calabria (110/110 cum laude).", it: "Studente di Business Analytics: a febbraio 2027 inizio la magistrale alla DTU (Honours Programme), dopo la laurea triennale in Ingegneria Informatica all’Università della Calabria (110/110 e lode)." },
+    { en: "Business Analytics student, starting the MSc at DTU (Honours Programme) in February 2027, after a B.S. in Computer Engineering at Università della Calabria, completed with the highest grade and an honourable mention.", it: "Studente di Business Analytics: a febbraio 2027 inizio la magistrale alla DTU (Honours Programme), dopo la laurea triennale in Ingegneria Informatica all’Università della Calabria, conseguita con il massimo dei voti e menzione d’onore." },
     { en: "My goal is to become a data scientist: using machine learning and optimisation to choose the best business decision.", it: "Il mio obiettivo è diventare data scientist: usare machine learning e ottimizzazione per scegliere la migliore decisione di business." },
   ],
   availability:
@@ -72,7 +72,7 @@ export const profile: Localised<Profile> = {
     status: { eyebrow: { en: "Status", it: "Stato" }, title: { en: "Currently", it: "In questo momento" } },
     contact: {
       eyebrow: { en: "Contact", it: "Contatti" },
-      title: { en: "Let’s talk about data.", it: "Parliamo di dati." },
+      title: { en: "Let’s talk about Machine Learning.", it: "Parliamo di machine learning." },
       intro:
         { en: "If you have a student position in data science or data analysis, or a question about one of my projects, I would be glad to hear from you.", it: "Se hai una posizione per studenti in data science o analisi dei dati, o una domanda su uno dei miei progetti, scrivimi: mi farà piacere risponderti." },
     },
