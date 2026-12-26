@@ -9,7 +9,7 @@ export const profile: Localised<Profile> = {
     { name: "University of Melbourne", label: "Melbourne", logo: "/images/universities/melbourne.webp", width: 3, height: 2.75 },
     { name: "Technical University of Denmark (DTU)", label: "DTU", logo: "/images/universities/dtu.webp", width: 1.85, height: 2.7, next: true },
   ],
-  tagline: { en: "Machine Learning, Data Science, AI & Operations Research for business", it: "Machine learning, data science, AI e ricerca operativa per il business" },
+  tagline: { en: "Machine Learning & Operations Research for business", it: "Machine learning e ricerca operativa per il business" },
   bio: [
     { en: "Business Analytics student, starting the MSc at DTU (Honours Programme) in February 2027, after a B.S. in Computer Engineering at Università della Calabria, completed with the highest grade and an honourable mention.", it: "Studente di Business Analytics: a febbraio 2027 inizio la magistrale alla DTU (Honours Programme), dopo la laurea triennale in Ingegneria Informatica all’Università della Calabria, conseguita con il massimo dei voti e menzione d’onore." },
     { en: "My goal is to become a data scientist: using machine learning and optimisation to choose the best business decision.", it: "Il mio obiettivo è diventare data scientist: usare machine learning e ottimizzazione per scegliere la migliore decisione di business." },
