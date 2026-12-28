@@ -9,10 +9,10 @@ export const profile: Localised<Profile> = {
     { name: "University of Melbourne", label: "Melbourne", logo: "/images/universities/melbourne.webp", width: 3, height: 2.75 },
     { name: "Technical University of Denmark (DTU)", label: "DTU", logo: "/images/universities/dtu.webp", width: 1.85, height: 2.7, next: true },
   ],
-  tagline: { en: "Machine Learning & Operations Research for business", it: "Machine learning e ricerca operativa per il business" },
+  tagline: { en: "Machine Learning, AI & Optimisation for business", it: "Machine learning, AI e ottimizzazione per il business" },
   bio: [
     { en: "Business Analytics student, starting the MSc at DTU (Honours Programme) in February 2027, after a B.S. in Computer Engineering at Università della Calabria, completed with the highest grade and an honourable mention.", it: "Studente di Business Analytics: a febbraio 2027 inizio la magistrale alla DTU (Honours Programme), dopo la laurea triennale in Ingegneria Informatica all’Università della Calabria, conseguita con il massimo dei voti e menzione d’onore." },
-    { en: "My goal is to become a data scientist: using machine learning and optimisation to choose the best business decision.", it: "Il mio obiettivo è diventare data scientist: usare machine learning e ottimizzazione per scegliere la migliore decisione di business." },
+    { en: "I use machine learning and AI to predict what is likely to happen, and optimisation to choose what to do about it. My goal is to become a data scientist who helps companies make better decisions.", it: "Uso machine learning e AI per prevedere cosa è probabile che accada, e l’ottimizzazione per scegliere come agire. Il mio obiettivo è diventare un data scientist che aiuta le aziende a prendere decisioni migliori." },
   ],
   availability:
     { en: "Open to work: part-time job from February 2027.", it: "Disponibile per un lavoro part-time da febbraio 2027." },
@@ -31,9 +31,9 @@ export const profile: Localised<Profile> = {
   },
   seo: {
     url: "https://simotursi.github.io",
-    title: { en: "Simone Tursi | Machine Learning, Data Science & AI for business", it: "Simone Tursi | Machine learning, data science e AI per il business" },
+    title: { en: "Simone Tursi | Machine Learning, AI & Optimisation for business", it: "Simone Tursi | Machine learning, AI e ottimizzazione per il business" },
     description:
-      { en: "Portfolio of Simone Tursi, Business Analytics student at DTU from February 2027. Machine learning, data science and optimisation for business, with data analysis in Excel, SQL, Python and Power BI.", it: "Portfolio di Simone Tursi, studente di Business Analytics alla DTU da febbraio 2027. Machine learning, data science e ottimizzazione per il business, con analisi dei dati in Excel, SQL, Python e Power BI." },
+      { en: "Portfolio of Simone Tursi, Business Analytics student at DTU from February 2027. Machine learning, AI and optimisation for business, with data analysis in Excel, SQL, Python and Power BI.", it: "Portfolio di Simone Tursi, studente di Business Analytics alla DTU da febbraio 2027. Machine learning, AI e ottimizzazione per il business, con analisi dei dati in Excel, SQL, Python e Power BI." },
     image: "/images/og.png",
   },
   show: {
