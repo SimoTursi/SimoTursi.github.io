@@ -26,7 +26,7 @@ export const projects: Localised<ProjectInput>[] = [
         alt: { en: "Simone Tursi on graduation day, wearing a laurel wreath, next to the red bound copy of the bachelor’s thesis", it: "Simone Tursi il giorno della laurea, con la corona d’alloro, accanto alla copia rilegata in rosso della tesi" },
         width: 960,
         height: 960,
-        caption: { en: "Graduation day, with the bound thesis.", it: "Il giorno della laurea, con la tesi rilegata." },
+        caption: { en: "Graduation day.", it: "Il giorno della laurea." },
       },
     ],
     order: 1,
