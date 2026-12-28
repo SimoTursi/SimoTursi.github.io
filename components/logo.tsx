@@ -17,9 +17,8 @@ const EDGES = NODES.flatMap((p, i) =>
   NODES.flatMap((q, j) => (j > i && Math.hypot(p[0] - q[0], p[1] - q[1], p[2] - q[2]) < 2.1 ? [[i, j]] : [])),
 );
 
-/** Seconds per turn, and how far the page scrolls before the logo rests. */
+/** Seconds per turn. */
 const TURN = 16;
-const REST_AFTER = 80;
 
 const round = (n: number) => n.toFixed(2);
 
@@ -48,8 +47,7 @@ function frame(time: number) {
 const START = frame(0);
 
 /**
- * A small network that turns slowly at the top of the page. It rests while reading further down,
- * wakes up when the pointer is on its link, and never moves when animations are off.
+ * A small network that always turns slowly. It stays still only when animations are off.
  */
 export function Logo({ className }: { className?: string }) {
   const svg = useRef<SVGSVGElement>(null);
@@ -57,48 +55,24 @@ export function Logo({ className }: { className?: string }) {
   useEffect(() => {
     const element = svg.current;
     if (!element || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const target = element.closest("a") ?? element;
     const lines = element.querySelectorAll("line");
     const dots = element.querySelectorAll("circle");
-    let [time, last, speed, request, hover] = [0, 0, 0, 0, false];
+    let [time, last, request] = [0, 0, 0];
 
     const draw = (now: number) => {
-      const step = last ? Math.min((now - last) / 1000, 0.1) : 0;
+      // The limit avoids a jump when the tab comes back to the front.
+      time += last ? Math.min((now - last) / 1000, 0.1) : 0;
       last = now;
-      const goal = hover || window.scrollY < REST_AFTER ? 1 : 0;
-      // Speeds up and slows down gently instead of stopping at once.
-      speed += (goal - speed) * Math.min(1, step * 3);
-      time += step * speed;
       const next = frame(time);
       const apply = (node: Element, values: object) =>
         Object.entries(values).forEach(([name, value]) => node.setAttribute(name, value));
       next.lines.forEach((values, i) => apply(lines[i], values));
       next.dots.forEach((values, i) => apply(dots[i], values));
-      request = goal || speed > 0.01 ? requestAnimationFrame(draw) : 0;
-      if (!request) last = 0;
-    };
-    const wake = () => {
-      request ||= requestAnimationFrame(draw);
-    };
-    const onScroll = () => window.scrollY < REST_AFTER && wake();
-    const enter = () => {
-      hover = true;
-      wake();
-    };
-    const leave = () => {
-      hover = false;
+      request = requestAnimationFrame(draw);
     };
 
-    wake();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    target.addEventListener("pointerenter", enter);
-    target.addEventListener("pointerleave", leave);
-    return () => {
-      cancelAnimationFrame(request);
-      window.removeEventListener("scroll", onScroll);
-      target.removeEventListener("pointerenter", enter);
-      target.removeEventListener("pointerleave", leave);
-    };
+    request = requestAnimationFrame(draw);
+    return () => cancelAnimationFrame(request);
   }, []);
 
   return (
