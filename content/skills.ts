@@ -4,7 +4,7 @@ import type { SkillGroup } from "./types";
 export const skillGroups: Localised<SkillGroup>[] = [
   {
     title: { en: "Programming & Data", it: "Programmazione e dati" },
-    items: ["Python", "SQL", "Pandas", "NumPy", "Java", "Git", "GitHub", "Streamlit", "Slurm / HPC", { en: "Data cleaning", it: "Pulizia dei dati" }, { en: "Statistics", it: "Statistica" }, { en: "Operations Research", it: "Ricerca operativa" }],
+    items: ["Python", "SQL", "Pandas", "NumPy", "Java", "Git", "GitHub", "GitHub Actions", "Streamlit", "Slurm / HPC", { en: "Data cleaning", it: "Pulizia dei dati" }, { en: "Statistics", it: "Statistica" }, { en: "Operations Research", it: "Ricerca operativa" }],
   },
   {
     title: { en: "ML & AI", it: "ML e AI" },
@@ -20,6 +20,8 @@ export const skillGroups: Localised<SkillGroup>[] = [
       "LLMs",
       "RAG",
       "XGBoost",
+      "LightGBM",
+      { en: "Time series forecasting", it: "Previsione di serie storiche" },
       "K-means",
     ],
   },

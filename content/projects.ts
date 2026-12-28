@@ -458,4 +458,120 @@ export const projects: Localised<ProjectInput>[] = [
     cover: { from: "images", index: 0 },
     repo: "https://github.com/SimoTursi/regulatory-qa-assistant",
   },
+  {
+    slug: "dk-electricity-forecasting",
+    title: { en: "Next-Day Electricity Demand Forecast, Eastern Denmark", it: "Previsione della domanda elettrica del giorno dopo, Danimarca orientale" },
+    order: 4,
+    tags: [{ en: "Time Series", it: "Serie storiche" }, "Machine Learning", { en: "Automation", it: "Automazione" }],
+    summary:
+      { en: "A forecast of tomorrow’s electricity demand in Eastern Denmark, hour by hour, made with what is known at 10:00 today. On 99 held-out days it was wrong by 3.4% on average, 42% less than the rule “same hour as last week”.", it: "Una previsione, ora per ora, della domanda elettrica di domani nella Danimarca orientale, fatta con ciò che si sa alle 10:00 di oggi. Su 99 giorni tenuti da parte ha sbagliato in media del 3,4%, il 42% in meno della regola “stessa ora della settimana scorsa”." },
+    role: { en: "Personal project", it: "Progetto personale" },
+    date: "2026",
+    stack: ["Python", "SQL", "LightGBM", "Streamlit", "GitHub Actions"],
+    metrics: [
+      { value: { en: "3.4%", it: "3,4%" }, label: { en: "average error in the final test", it: "errore medio nel test finale" } },
+      { value: "42%", label: { en: "lower error than the same hour last week", it: "di errore in meno rispetto alla stessa ora della settimana prima" } },
+      { value: "99", label: { en: "held-out test days", it: "giorni di test tenuti da parte" } },
+      { value: "18%", label: { en: "less error after adding temperature and wind", it: "di errore in meno aggiungendo temperatura e vento" } },
+    ],
+    pipeline: [{ en: "Download and check", it: "Download e controlli" }, { en: "Clean with SQL", it: "Pulizia in SQL" }, { en: "Model inputs", it: "Variabili del modello" }, { en: "Forecast", it: "Previsione" }, "Dashboard"],
+    problem: [
+      { en: "Electricity must be produced at the moment it is used, so companies buy and sell it one day ahead: bids on the Nordic market close at 12:00. If demand is forecast too low or too high, the difference has to be corrected at the last minute.", it: "L’elettricità va prodotta nel momento in cui si usa, quindi le aziende la comprano e la vendono con un giorno di anticipo: sul mercato nordico le offerte chiudono alle 12:00. Se la domanda prevista è troppo bassa o troppo alta, la differenza va corretta all’ultimo minuto." },
+      { en: "How much closer can a model get than a simple rule, with only the data available in the morning?", it: "Quanto può avvicinarsi un modello, rispetto a una regola semplice, usando solo i dati disponibili al mattino?" },
+    ],
+    approach: [
+      { en: "Downloaded hourly demand from Energinet and weather forecasts from Open-Meteo, with automatic checks, and cleaned the demand data with SQL in DuckDB.", it: "Ho scaricato la domanda oraria da Energinet e le previsioni meteo da Open-Meteo, con controlli automatici, e ho pulito i dati della domanda in SQL con DuckDB." },
+      { en: "Set a simple rule as the baseline: the same hour, one week before.", it: "Ho fissato come riferimento una regola semplice: la stessa ora, una settimana prima." },
+      { en: "Compared SARIMA, Prophet and LightGBM by replaying a full year day by day. Each forecast uses only what was known at 10:00 the day before, and automated tests check this.", it: "Ho confrontato SARIMA, Prophet e LightGBM ripercorrendo un anno intero giorno per giorno. Ogni previsione usa solo ciò che si sapeva alle 10:00 del giorno prima, e dei test automatici lo verificano." },
+      { en: "Studied the errors, found that forecasts were too low on windy days, and added wind to the model.", it: "Ho studiato gli errori, scoperto che le previsioni erano troppo basse nei giorni ventosi e aggiunto il vento al modello." },
+      { en: "Fixed the model, then scored it once on the last 99 days.", it: "Ho fissato il modello e l’ho valutato una sola volta sugli ultimi 99 giorni." },
+      { en: "Set up a daily GitHub Actions job that checks the new data and saves each forecast before the actual demand is known, with a Streamlit dashboard for non-technical users.", it: "Ho impostato un processo giornaliero su GitHub Actions che controlla i nuovi dati e salva ogni previsione prima che si conosca la domanda reale, con una dashboard Streamlit per utenti non tecnici." },
+    ],
+    results: [
+      { en: "In the final test, from 1 September to 8 December 2026, the average error was 62.5 MWh, or 3.4% of demand, against 108.2 MWh (5.9%) for the baseline.", it: "Nel test finale, dal 1º settembre all’8 dicembre 2026, l’errore medio è stato di 62,5 MWh, il 3,4% della domanda, contro 108,2 MWh (5,9%) della regola semplice." },
+      { en: "The model was closer than the baseline on 81 days out of 99.", it: "Il modello è stato più vicino della regola semplice in 81 giorni su 99." },
+      { en: "Temperature and wind forecasts cut the LightGBM error by 18% on the validation year, from 79.9 to 65.2 MWh.", it: "Le previsioni di temperatura e vento hanno ridotto l’errore di LightGBM del 18% nell’anno di validazione, da 79,9 a 65,2 MWh." },
+    ],
+    findings: [
+      {
+        topic: { en: "Models", it: "Modelli" },
+        question: { en: "Which model works best?", it: "Quale modello funziona meglio?" },
+        answer:
+          { en: "Without weather data LightGBM and SARIMA were tied. LightGBM then improved with temperature and wind. SARIMA was not tested with weather data, so this is not a general verdict on it.", it: "Senza dati meteo LightGBM e SARIMA erano alla pari. LightGBM è poi migliorato con temperatura e vento. SARIMA non è stato provato con i dati meteo, quindi non è un giudizio generale." },
+      },
+      {
+        topic: { en: "Seasons", it: "Stagioni" },
+        question: { en: "When does it help most?", it: "Quando aiuta di più?" },
+        answer:
+          { en: "In January and February, when the simple rule is at its worst, it cuts the error by more than half. In July it gives almost no advantage.", it: "A gennaio e febbraio, quando la regola semplice va peggio, riduce l’errore di più della metà. A luglio non dà quasi nessun vantaggio." },
+      },
+      {
+        topic: { en: "Wind", it: "Vento" },
+        question: { en: "What did the error analysis change?", it: "Cosa ha cambiato l’analisi degli errori?" },
+        answer:
+          { en: "On the windiest days forecasts were 44 MWh too low on average. With wind as an input the gap went down to 2 MWh. The link is clear, the cause is not proven.", it: "Nei giorni più ventosi le previsioni erano in media troppo basse di 44 MWh. Con il vento tra le variabili lo scarto è sceso a 2 MWh. Il legame è chiaro, la causa non è dimostrata." },
+      },
+    ],
+    charts: [
+      {
+        kind: "bars",
+        title: { en: "Average error by model", it: "Errore medio per modello" },
+        axisLabel: { en: "Average error (MWh), lower is better", it: "Errore medio (MWh), più basso è meglio" },
+        max: 120,
+        ticks: [0, 30, 60, 90, 120],
+        decimals: 1,
+        rows: [
+          { label: { en: "Same hour, week before (baseline)", it: "Stessa ora, settimana prima (riferimento)" }, value: 105.6 },
+          { label: "Prophet", value: 85.2 },
+          { label: "LightGBM", value: 79.9 },
+          { label: "SARIMA", value: 79.3 },
+          { label: { en: "LightGBM with temperature", it: "LightGBM con temperatura" }, value: 71.3 },
+          { label: { en: "LightGBM with temperature and wind", it: "LightGBM con temperatura e vento" }, value: 65.2, highlight: true },
+        ],
+        caption: { en: "Validation year, September 2025 to August 2026, used to choose the model.", it: "Anno di validazione, da settembre 2025 ad agosto 2026, usato per scegliere il modello." },
+      },
+      {
+        kind: "paired",
+        title: { en: "Where the forecast is hardest", it: "Dove la previsione è più difficile" },
+        axisLabel: { en: "Average error (MWh), lower is better", it: "Errore medio (MWh), più basso è meglio" },
+        max: 200,
+        ticks: [0, 50, 100, 150, 200],
+        unit: "",
+        series: [{ en: "Baseline", it: "Riferimento" }, { en: "Final model", it: "Modello finale" }],
+        rows: [
+          { label: { en: "Working days", it: "Giorni lavorativi" }, values: [101, 62] },
+          { label: { en: "Weekends", it: "Fine settimana" }, values: [108, 72] },
+          { label: { en: "Holidays (10 days)", it: "Festività (10 giorni)" }, values: [167, 78] },
+          { label: { en: "Days below 0 °C", it: "Giorni sotto 0 °C" }, values: [179, 78] },
+          { label: { en: "Highest hour of the day", it: "Ora di picco della giornata" }, values: [107, 90] },
+        ],
+        caption: { en: "Validation year. The daily peak is the weak point: there the model gains the least.", it: "Anno di validazione. Il picco giornaliero è il punto debole: lì il modello guadagna di meno." },
+      },
+    ],
+    limits: [
+      { en: "There is no live accuracy yet. The first daily forecast was saved on 28 December 2026, and demand figures take about three weeks to be revised. The 3.4% comes from a test that replays the past.", it: "Non c’è ancora un’accuratezza dal vivo. La prima previsione giornaliera è stata salvata il 28 dicembre 2026, e i dati della domanda richiedono circa tre settimane per essere rivisti. Il 3,4% viene da un test che ripercorre il passato." },
+      { en: "Live forecasts could be worse than the test, because they start from provisional demand values. On 9 to 27 December 2026, replayed later on provisional data, the average error was 10.4%, against 16.0% for the baseline. It rose from 21 December, when the reported demand is unusually low.", it: "Le previsioni dal vivo potrebbero essere peggiori del test, perché partono da valori provvisori della domanda. Dal 9 al 27 dicembre 2026, giorni ripercorsi in seguito su dati provvisori, l’errore medio è stato del 10,4%, contro il 16,0% della regola semplice. È salito dal 21 dicembre, quando la domanda pubblicata è insolitamente bassa." },
+      { en: "In the final test the highest hour of the day was forecast 92 MWh too low on average, so planning for the peak needs a margin.", it: "Nel test finale l’ora di picco è stata prevista in media 92 MWh troppo bassa: chi pianifica per il picco deve aggiungere un margine." },
+      { en: "The final test covers autumn only, one weather point (Copenhagen) stands for the whole region, and the savings in money were not measured.", it: "Il test finale copre solo l’autunno, un solo punto meteo (Copenaghen) rappresenta l’intera regione e il risparmio in denaro non è stato misurato." },
+    ],
+    images: [
+      {
+        src: "/images/projects/dk-electricity-forecasting/test-day.webp",
+        alt: { en: "Test results tab of the dashboard for 11 October 2026: the forecast follows the actual hourly demand more closely than the baseline, with the error shaded in yellow. The forecast was off by 62 MWh an hour, or 3.8%, against 6.9% for the baseline", it: "Scheda dei risultati del test nella dashboard, in inglese, per l’11 ottobre 2026: la previsione segue la domanda oraria reale più da vicino della regola semplice, con l’errore evidenziato in giallo. La previsione ha sbagliato di 62 MWh all’ora, il 3,8%, contro il 6,9% della regola semplice" },
+        width: 1600,
+        height: 1050,
+        caption: { en: "11 October 2026, the test day with the error closest to the average. Data: Energinet and Open-Meteo.com, CC BY 4.0, processed.", it: "11 ottobre 2026, il giorno di test con l’errore più vicino alla media. Dati: Energinet e Open-Meteo.com, CC BY 4.0, elaborati." },
+      },
+      {
+        section: "approach",
+        src: "/images/projects/dk-electricity-forecasting/live.webp",
+        alt: { en: "Live tab of the dashboard with the forecast for 29 December 2026: about 41.9 GWh over the day, a peak of about 1,966 MWh at 13:00 and a shaded range of 95 MWh either side", it: "Scheda Live della dashboard, in inglese, con la previsione per il 29 dicembre 2026: circa 41,9 GWh nella giornata, un picco di circa 1.966 MWh alle 13:00 e una fascia di 95 MWh sopra e sotto" },
+        width: 1600,
+        height: 955,
+        caption: { en: "The first live forecast, saved on 28 December 2026. In the test, 8 hours out of 10 fell within the shaded range.", it: "La prima previsione dal vivo, salvata il 28 dicembre 2026. Nel test, 8 ore su 10 rientravano nella fascia colorata." },
+      },
+    ],
+    cover: { from: "images", index: 0 },
+    repo: "https://github.com/SimoTursi/dk-electricity-forecasting",
+  },
 ];
