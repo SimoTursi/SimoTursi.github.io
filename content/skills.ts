@@ -13,6 +13,7 @@ export const skillGroups: Localised<SkillGroup>[] = [
       "Deep Learning",
       "PyTorch",
       "NLP",
+      "Computer Vision",
       "Scikit-learn",
       "Hugging Face",
       "Transformers",

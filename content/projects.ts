@@ -574,4 +574,118 @@ export const projects: Localised<ProjectInput>[] = [
     cover: { from: "images", index: 0 },
     repo: "https://github.com/SimoTursi/dk-electricity-forecasting",
   },
+  {
+    slug: "visual-defect-detection",
+    title: { en: "Visual Defect Detection on Industrial Products", it: "Rilevamento visivo dei difetti su prodotti industriali" },
+    order: 5,
+    tags: ["Computer Vision", "Deep Learning", { en: "Quality Control", it: "Controllo qualità" }],
+    summary:
+      { en: "A system that learns only from photos of good parts and highlights defects on bottles, pills and capsules. In a one-time final test it caught 95% of defective parts, against 45% for an autoencoder baseline.", it: "Un sistema che impara solo da foto di pezzi buoni ed evidenzia i difetti su bottiglie, pillole e capsule. In un test finale eseguito una sola volta ha trovato il 95% dei pezzi difettosi, contro il 45% di un autoencoder di riferimento." },
+    role: { en: "Personal project", it: "Progetto personale" },
+    date: "2026",
+    stack: ["Python", "PyTorch", "scikit-learn", "Streamlit"],
+    metrics: [
+      { value: "95%", label: { en: "of defective parts caught (153 of 161)", it: "dei pezzi difettosi trovati (153 su 161)" } },
+      { value: "45%", label: { en: "caught by the autoencoder baseline", it: "trovati dall’autoencoder di riferimento" } },
+      { value: "14%", label: { en: "of good parts stopped by mistake (5 of 35)", it: "dei pezzi buoni fermati per errore (5 su 35)" } },
+      { value: "20 ms", label: { en: "about, to check a photo on a laptop", it: "circa, per controllare una foto su un portatile" } },
+    ],
+    pipeline: [{ en: "Photos of good parts", it: "Foto di pezzi buoni" }, { en: "Describe small areas", it: "Descrizione di piccole aree" }, { en: "Memory of what is normal", it: "Memoria di ciò che è normale" }, { en: "Compare a new photo", it: "Confronto con una nuova foto" }, { en: "Alarm and heatmap", it: "Allarme e mappa del difetto" }],
+    problem: [
+      { en: "On a production line defects are rare and seldom look the same twice, so there are few examples to learn from. Photos of good parts are easy to collect.", it: "Su una linea di produzione i difetti sono rari e quasi mai uguali tra loro, quindi ci sono pochi esempi da cui imparare. Le foto di pezzi buoni, invece, sono facili da raccogliere." },
+      { en: "Can a system that has only seen good parts tell a quality engineer which parts to check, and where to look? The two mistakes have different costs: a missed defect reaches the customer, a false alarm wastes a good part.", it: "Un sistema che ha visto solo pezzi buoni può dire a chi controlla la qualità quali pezzi guardare, e in quale punto? I due errori hanno costi diversi: un difetto non visto arriva al cliente, un falso allarme spreca un pezzo buono." },
+    ],
+    approach: [
+      { en: "Used three products from the public MVTec AD dataset: bottles, pills and capsules. The models learn from good photos only.", it: "Ho usato tre prodotti del dataset pubblico MVTec AD: bottiglie, pillole e capsule. I modelli imparano solo da foto di pezzi buoni." },
+      { en: "Trained an autoencoder as the baseline: a small network that redraws good parts. Where it redraws badly, the part is suspicious.", it: "Ho addestrato come riferimento un autoencoder, una piccola rete che ridisegna i pezzi buoni. Dove il disegno riesce male, il pezzo è sospetto." },
+      { en: "Wrote PatchCore from scratch in PyTorch, following the 2022 paper by Roth et al. A pretrained network describes 784 small areas of each photo, and a memory keeps the most varied 1% of those seen in good parts. An area far from everything in memory is suspicious.", it: "Ho scritto PatchCore da zero in PyTorch, seguendo l’articolo di Roth et al. del 2022. Una rete già addestrata descrive 784 piccole aree di ogni foto e una memoria conserva l’1% più vario di quelle viste nei pezzi buoni. Un’area lontana da tutto ciò che è in memoria è sospetta." },
+      { en: "Split the dataset’s test photos once: one half for every choice, the other half for a single final test, with models and alarm levels already fixed. Both models are scored by the same code.", it: "Ho diviso una sola volta le foto di test del dataset: una metà per tutte le scelte, l’altra per un unico test finale, con modelli e soglie di allarme già fissati. Entrambi i modelli sono valutati dallo stesso codice." },
+      { en: "Built a Streamlit demo: choose an example or upload a photo, and see the score, the verdict and the suspicious area.", it: "Ho creato una demo in Streamlit: si sceglie un esempio o si carica una foto e si vedono il punteggio, l’esito e l’area sospetta." },
+    ],
+    results: [
+      { en: "In the final test, on 196 photos never seen before, PatchCore caught 153 of 161 defective parts (95%). The autoencoder caught 73 (45%).", it: "Nel test finale, su 196 foto mai viste prima, PatchCore ha trovato 153 pezzi difettosi su 161 (95%). L’autoencoder ne ha trovati 73 (45%)." },
+      { en: "It stopped 5 of 35 good parts by mistake (14%), more than the 5% target. The autoencoder stopped 2.", it: "Ha fermato per errore 5 pezzi buoni su 35 (14%), più dell’obiettivo del 5%. L’autoencoder ne ha fermati 2." },
+      { en: "In 144 of the 153 defective parts it caught, the most suspicious point was on the real defect.", it: "In 144 dei 153 pezzi difettosi trovati, il punto più sospetto era proprio sul difetto." },
+      { en: "It is useful as a first filter that sends parts to a person, but not ready to reject parts alone.", it: "È utile come primo filtro che segnala i pezzi a una persona, ma non è pronto a scartarli da solo." },
+    ],
+    findings: [
+      {
+        topic: { en: "False alarms", it: "Falsi allarmi" },
+        question: { en: "Why more than planned?", it: "Perché più del previsto?" },
+        answer:
+          { en: "The likely cause is the alarm level, set with only 41 to 53 good parts per product. A few parts more or less are enough to move it.", it: "La causa probabile è la soglia di allarme, fissata con soli 41-53 pezzi buoni per prodotto. Bastano pochi pezzi in più o in meno per spostarla." },
+      },
+      {
+        topic: { en: "Missed defects", it: "Difetti non visti" },
+        question: { en: "What does it miss?", it: "Cosa gli sfugge?" },
+        answer:
+          { en: "Mostly chipped pill edges and faint scratches. All 8 missed defects scored just below the alarm level, between 90% and 100% of it.", it: "Soprattutto bordi scheggiati delle pillole e graffi leggeri. Tutti gli 8 difetti non visti avevano un punteggio appena sotto la soglia, tra il 90% e il 100%." },
+      },
+      {
+        topic: { en: "Next steps", it: "Prossimi passi" },
+        question: { en: "What would improve it?", it: "Cosa lo migliorerebbe?" },
+        answer:
+          { en: "A few hundred good parts per product to set the alarm level, ignoring the background, and a closer look at the edges. Each change needs new photos to be judged fairly.", it: "Qualche centinaio di pezzi buoni per prodotto per fissare la soglia, ignorare lo sfondo e guardare meglio i bordi. Ogni modifica richiede nuove foto per essere valutata correttamente." },
+      },
+    ],
+    charts: [
+      {
+        kind: "paired",
+        title: { en: "Defective parts caught", it: "Pezzi difettosi trovati" },
+        axisLabel: { en: "Share of defective parts (%), higher is better", it: "Quota di pezzi difettosi (%), più alto è meglio" },
+        max: 100,
+        ticks: [0, 25, 50, 75, 100],
+        series: [{ en: "Autoencoder (baseline)", it: "Autoencoder (riferimento)" }, "PatchCore"],
+        rows: [
+          { label: { en: "Bottles (32)", it: "Bottiglie (32)" }, values: [81, 100] },
+          { label: { en: "Pills (73)", it: "Pillole (73)" }, values: [38, 95] },
+          { label: { en: "Capsules (56)", it: "Capsule (56)" }, values: [34, 93] },
+          { label: { en: "All (161)", it: "Totale (161)" }, values: [45, 95] },
+        ],
+        caption: { en: "Final test, run once. In brackets, the number of defective parts.", it: "Test finale, eseguito una sola volta. Tra parentesi, il numero di pezzi difettosi." },
+      },
+    ],
+    table: {
+      title: { en: "Good parts stopped by mistake", it: "Pezzi buoni fermati per errore" },
+      columns: [{ en: "Product", it: "Prodotto" }, { en: "Autoencoder", it: "Autoencoder" }, "PatchCore"],
+      rows: [
+        { cells: [{ en: "Bottles", it: "Bottiglie" }, { en: "0 of 10", it: "0 su 10" }, { en: "1 of 10", it: "1 su 10" }] },
+        { cells: [{ en: "Pills", it: "Pillole" }, { en: "1 of 13", it: "1 su 13" }, { en: "2 of 13", it: "2 su 13" }] },
+        { cells: [{ en: "Capsules", it: "Capsule" }, { en: "1 of 12", it: "1 su 12" }, { en: "2 of 12", it: "2 su 12" }] },
+        { cells: [{ en: "All", it: "Totale" }, { en: "2 of 35", it: "2 su 35" }, { en: "5 of 35", it: "5 su 35" }], highlight: true },
+      ],
+      caption: { en: "Same final test. With so few good parts, the difference between the two models may be chance.", it: "Stesso test finale. Con così pochi pezzi buoni, la differenza tra i due modelli può essere dovuta al caso." },
+    },
+    limits: [
+      { en: "The false alarm rate is a rough estimate: with 35 good parts in the test, the true rate could be anywhere from 6% to 29%.", it: "Il tasso di falsi allarmi è una stima approssimativa: con 35 pezzi buoni nel test, il valore reale può stare tra il 6% e il 29%." },
+      { en: "The photos come from a clean benchmark, with a fixed camera, aligned parts and good light. A real line is harder, and I have not tested one.", it: "Le foto vengono da un benchmark ordinato, con camera fissa, pezzi allineati e buona luce. Una linea reale è più difficile, e non ne ho provata nessuna." },
+      { en: "It covers three products only, each with its own memory and alarm level.", it: "Copre solo tre prodotti, ognuno con la propria memoria e la propria soglia di allarme." },
+    ],
+    images: [
+      {
+        src: "/images/projects/visual-defect-detection/examples.webp",
+        alt: { en: "Three defective parts from the final test: a bottle with a broken edge, a pill with the wrong colour and a capsule with a hole. Above, the true defect outlined in red. Below, the area the model found suspicious in orange, which covers the defect in all three", it: "Tre pezzi difettosi del test finale, con testo in inglese: una bottiglia con il bordo rotto, una pillola con un colore sbagliato e una capsula con un foro. Sopra, il difetto reale contornato in rosso. Sotto, in arancione, l’area sospetta per il modello, che copre il difetto in tutti e tre i casi" },
+        width: 1600,
+        height: 1187,
+        caption: { en: "Typical cases, not the best ones: for each product, the caught defect with the middle score. Images: MVTec AD, Bergmann et al., CC BY-NC-SA 4.0. Figure shared under the same licence.", it: "Casi tipici, non i migliori: per ogni prodotto, il difetto trovato con il punteggio mediano. Immagini: MVTec AD, Bergmann et al., CC BY-NC-SA 4.0. Figura condivisa con la stessa licenza." },
+      },
+      {
+        section: "approach",
+        src: "/images/projects/visual-defect-detection/idea.webp",
+        alt: { en: "The idea in three steps: the model learns from photos of good capsules, looks at a new capsule with a small hole, and gives a score of 127, above the alarm level of 100, with the suspicious area in orange", it: "L’idea in tre passi, con testo in inglese: il modello impara da foto di capsule buone, guarda una nuova capsula con un piccolo foro e dà un punteggio di 127, sopra la soglia di 100, con l’area sospetta in arancione" },
+        width: 1600,
+        height: 667,
+        caption: { en: "The idea in three steps. Images: MVTec AD, Bergmann et al., CC BY-NC-SA 4.0. Figure shared under the same licence.", it: "L’idea in tre passi. Immagini: MVTec AD, Bergmann et al., CC BY-NC-SA 4.0. Figura condivisa con la stessa licenza." },
+      },
+      {
+        src: "/images/projects/visual-defect-detection/missed.webp",
+        alt: { en: "The 8 defects the model missed, each with the true defect in red and its score: three chipped pill edges, three faint scratches, a printing error and a tiny crack", it: "Gli 8 difetti non visti dal modello, con testo in inglese, ognuno con il difetto reale in rosso e il punteggio: tre bordi di pillola scheggiati, tre graffi leggeri, un errore di stampa e una crepa minuscola" },
+        width: 1600,
+        height: 1920,
+        caption: { en: "All 8 missed defects. Images: MVTec AD, Bergmann et al., CC BY-NC-SA 4.0. Figure shared under the same licence.", it: "Tutti gli 8 difetti non visti. Immagini: MVTec AD, Bergmann et al., CC BY-NC-SA 4.0. Figura condivisa con la stessa licenza." },
+      },
+    ],
+    cover: { from: "images", index: 0 },
+    repo: "https://github.com/SimoTursi/visual-defect-detection",
+  },
 ];
