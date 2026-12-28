@@ -186,7 +186,7 @@ export const projects: Localised<ProjectInput>[] = [
   {
     slug: "retail-churn-segmentation",
     title: { en: "Retail Customer Churn and Segmentation", it: "Abbandono e segmentazione dei clienti nel retail" },
-    order: 2,
+    order: 4,
     tags: [{ en: "Customer Analytics", it: "Analisi dei clienti" }, "Machine Learning", "BI"],
     summary:
       { en: "Two years of transactions from a UK online retailer, used to decide which customers should get a retention offer and what return to expect.", it: "Due anni di transazioni di un negozio online del Regno Unito, usati per decidere a quali clienti fare un’offerta di fidelizzazione e quale ritorno aspettarsi." },
@@ -461,7 +461,7 @@ export const projects: Localised<ProjectInput>[] = [
   {
     slug: "dk-electricity-forecasting",
     title: { en: "Next-Day Electricity Demand Forecast, Eastern Denmark", it: "Previsione della domanda elettrica del giorno dopo, Danimarca orientale" },
-    order: 4,
+    order: 2,
     tags: [{ en: "Time Series", it: "Serie storiche" }, "Machine Learning", { en: "Automation", it: "Automazione" }],
     summary:
       { en: "A forecast of tomorrow’s electricity demand in Eastern Denmark, hour by hour, made with what is known at 10:00 today. On 99 held-out days it was wrong by 3.4% on average, 42% less than the rule “same hour as last week”.", it: "Una previsione, ora per ora, della domanda elettrica di domani nella Danimarca orientale, fatta con ciò che si sa alle 10:00 di oggi. Su 99 giorni tenuti da parte ha sbagliato in media del 3,4%, il 42% in meno della regola “stessa ora della settimana scorsa”." },
