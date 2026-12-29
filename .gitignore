@@ -39,8 +39,3 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
-
-# private working notes and source files, not needed by the site
-/CLAUDE.md
-/Simone_Tursi_CV.pdf
-/simone-web.jpg
