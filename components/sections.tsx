@@ -350,9 +350,9 @@ export function Skills({ locale }: { locale: Locale }) {
           </div>
         )}
         {plain.map((group) => (
-          <div key={group.title} data-reveal className="mt-8 flex flex-wrap items-baseline justify-center gap-x-6 gap-y-1">
+          <div key={group.title} data-reveal className="mt-8 text-center">
             <h3 className="eyebrow text-dark-muted">{group.title}</h3>
-            <ul className="flex flex-wrap justify-center gap-x-6 gap-y-1 text-[15px]">
+            <ul className="mt-3 flex flex-wrap justify-center gap-x-6 gap-y-1 text-[15px]">
               {group.items.map((item) => (
                 <li key={item}>{item}</li>
               ))}
