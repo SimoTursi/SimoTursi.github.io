@@ -1,7 +1,7 @@
 import type { Localised } from "@/lib/i18n";
 import type { SkillGroup } from "./types";
 
-// Same skills as the CV. The CV's "Core" line has no group here: its skills are first in their own field.
+// Same skills as the CV, without its communication skills. The CV's "Core" line has no group here: its skills are first in their own field.
 export const skillGroups: Localised<SkillGroup>[] = [
   {
     title: { en: "Programming & Data", it: "Programmazione e dati" },
@@ -55,13 +55,11 @@ export const skillGroups: Localised<SkillGroup>[] = [
     items: ["Power BI", "Excel", "Power Query", "DAX", { en: "Dashboards", it: "Dashboard" }, { en: "Data visualisation", it: "Visualizzazione dei dati" }],
   },
   {
-    title: { en: "Languages & Communication", it: "Lingue e comunicazione" },
+    title: { en: "Languages", it: "Lingue" },
     items: [
       { en: "Italian", it: "Italiano" },
       { en: "English", it: "Inglese" },
       { en: "Spanish", it: "Spagnolo" },
-      { en: "Stakeholder communication", it: "Comunicazione con gli stakeholder" },
-      { en: "Problem solving", it: "Problem solving" },
     ],
     plain: true,
   },
